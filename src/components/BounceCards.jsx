@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
 export default function BounceCards({
@@ -26,6 +26,7 @@ export default function BounceCards({
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let tween;
     const ctx = gsap.context(() => {
       tween = gsap.fromTo(

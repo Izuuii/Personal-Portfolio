@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X, Layers, Calendar, UserCheck, CheckCircle, ExternalLink, Code2, Lock } from 'lucide-react';
+import { X, Layers, Calendar, CheckCircle, ExternalLink, Code2, Lock } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 export default function ProjectModal({ project, onClose }) {
@@ -58,7 +58,7 @@ export default function ProjectModal({ project, onClose }) {
               <Code2 size={13} />
               Project Overview
             </h4>
-            <p className="text-xs leading-relaxed">
+            <p className="text-sm leading-relaxed">
               {project.longDescription || project.subtitle}
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function ProjectModal({ project, onClose }) {
               <CheckCircle size={13} className="text-accent" />
               Key Deliverables & Responsibilities
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-sm">
               {project.highlights.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2 bg-base-200/40 p-2.5 rounded-lg border border-base-200">
                   <span className="font-mono text-[10px] text-accent mt-0.5">0{idx + 1}.</span>
@@ -153,7 +153,7 @@ export default function ProjectModal({ project, onClose }) {
                 href={project.githubUrl} 
                 target="_blank" 
                 rel="noreferrer" 
-                className="btn btn-sm btn-neutral font-mono text-xs gap-1.5"
+                className="btn btn-sm btn-ink font-mono text-xs gap-1.5 rounded-lg"
               >
                 <GithubIcon size={12} />
                 View Repository

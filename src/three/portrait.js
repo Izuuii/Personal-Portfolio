@@ -4,6 +4,11 @@ import { createStage, damp } from './stage';
 const SIZE = 10;                 // world width of the picture
 const CROP = [176, 34, 690];     // x, y and width of the square cut from the 1024px photo
 
+const LIGHT_INK = new Color('#09090b');
+const DARK_INK = new Color('#f4f4f5');
+const LIGHT_ACCENT = new Color('#cf3a10');
+const DARK_ACCENT = new Color('#ff6a3d');
+
 // How dark each cell of the photo is, as a dot diameter from 0 to 1.
 async function readDots(src, n) {
   const img = new Image();
@@ -27,11 +32,12 @@ async function readDots(src, n) {
   });
 }
 
-// The portrait as a sheet of ink dots: they fly in, ripple, and bulge toward the pointer.
+// The portrait as a sheet of ink dots: they fly in, ripple, bulge toward the pointer,
+// and adapt cleanly between dark ink (light mode) and bright off-white ink (dark mode).
 export default async function mountPortrait(host, { src }) {
   const n = 92;
   const sizes = await readDots(src, n);
-  const { scene, camera, pointer, still, loop, dispose } = createStage(host, { fov: 30 });
+  const { scene, camera, pointer, still, loop, refresh, dispose } = createStage(host, { fov: 30 });
 
   const keep = [];
   for (let i = 0; i < sizes.length; i++) if (sizes[i]) keep.push(i);
@@ -53,10 +59,13 @@ export default async function mountPortrait(host, { src }) {
   geo.setAttribute('aRand', new InstancedBufferAttribute(rand, 1));
   geo.instanceCount = keep.length;
 
+  const isDarkTheme = () => document.documentElement.dataset.theme === 'dark';
+  let darkMix = isDarkTheme() ? 1 : 0;
+
   const shared = { uIn: { value: 0 }, uTime: { value: 0 }, uPush: { value: 0 }, uPointer: { value: new Vector2(99, 99) } };
   const layer = (color, back, scale) => {
     const mesh = new Mesh(geo, new ShaderMaterial({
-      uniforms: { ...shared, uColor: { value: new Color(color) }, uBack: { value: back }, uScale: { value: (SIZE / n) * scale } },
+      uniforms: { ...shared, uColor: { value: color.clone() }, uBack: { value: back }, uScale: { value: (SIZE / n) * scale } },
       vertexShader: `
         attribute vec2 aPos; attribute float aSize; attribute float aRand;
         uniform float uIn, uTime, uPush, uBack, uScale; uniform vec2 uPointer;
@@ -79,14 +88,29 @@ export default async function mountPortrait(host, { src }) {
     mesh.frustumCulled = false;
     return mesh;
   };
-  const back = layer('#ff6a3d', 1.3, 1.25);
+
+  const back = layer(darkMix ? DARK_ACCENT : LIGHT_ACCENT, 1.3, 1.25);
   back.material.depthWrite = false;
-  const front = layer('#09090b', 0, 1.34);
+  const front = layer(darkMix ? DARK_INK : LIGHT_INK, 0, 1.34);
   front.renderOrder = 1;
   const sheet = new Group();
   sheet.add(back, front);
   scene.add(sheet);
   camera.position.z = 17.6;
+
+  const applyColors = (m) => {
+    front.material.uniforms.uColor.value.copy(LIGHT_INK).lerp(DARK_INK, m);
+    back.material.uniforms.uColor.value.copy(LIGHT_ACCENT).lerp(DARK_ACCENT, m);
+  };
+
+  const themeObserver = new MutationObserver(() => {
+    if (still) {
+      darkMix = isDarkTheme() ? 1 : 0;
+      applyColors(darkMix);
+      refresh();
+    }
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   let goal = 1;
   let look = { x: 0, y: 0 };
@@ -97,6 +121,10 @@ export default async function mountPortrait(host, { src }) {
   const ndc = new Vector2();
 
   loop((t, dt) => {
+    const targetDark = isDarkTheme() ? 1 : 0;
+    darkMix = still ? targetDark : damp(darkMix, targetDark, 8, dt);
+    applyColors(darkMix);
+
     shared.uTime.value = still ? 0 : t;
     const speed = goal ? 0.8 : 2.2;
     shared.uIn.value = goal ? Math.min(1, shared.uIn.value + dt * speed) : Math.max(0, shared.uIn.value - dt * speed);
@@ -120,5 +148,11 @@ export default async function mountPortrait(host, { src }) {
     shared.uPush.value = damp(shared.uPush.value, pointer.inside && !still ? 1 : 0, 5, dt);
   });
 
-  return { dispose, scatter: () => { if (!still) goal = 0; } };
+  return {
+    dispose: () => {
+      themeObserver.disconnect();
+      dispose();
+    },
+    scatter: () => { if (!still) goal = 0; },
+  };
 }

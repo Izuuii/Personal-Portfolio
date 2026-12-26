@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
   GraduationCap, 
   Calendar, 
@@ -208,12 +208,12 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
   // Flatten all certs
   const allCerts = categories.flatMap(c => c.certs);
 
-  // Top 5 certificates for BounceCards display on Home page
+  // Top 5 certificates for BounceCards display on Home page (spotlights newest Claude Academy certs + honors)
   const bounceCerts = [
+    'claude-academy-claude-code-in-action',
     'hackathon-1st',
+    'claude-academy-introduction-to-model-context-protocol',
     'quizbee-champion',
-    'cert-dan-denver',
-    'gamedev-workshop',
     'udemy-react-fullstack'
   ].map(id => allCerts.find(c => c.id === id));
 
@@ -248,11 +248,11 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           <span><span className="text-accent">05</span> — certifications</span>
           <span className="h-0.5 w-6 bg-accent inline-block" />
         </div>
-        <h2 className="text-2xl font-bold tracking-tight text-base-content uppercase font-sans mt-1">
-          {isPreview ? 'Certifications & Credentials' : 'All Verified Certifications'}
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+          {isPreview ? 'Certifications & Credentials' : 'Certifications & Education'}
         </h2>
-        <p className="text-xs font-mono text-base-content/70 mt-1">
-          Credentials across full-stack engineering, AI, IoT, and UI/UX — each verifiable at its source.
+        <p className="text-sm text-base-content/70 mt-1.5 font-sans">
+          Credentials across AI engineering, full-stack development, IoT, and UI/UX — each verifiable at its source.
         </p>
       </div>
 
@@ -274,33 +274,50 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
             />
           </div>
         ) : (
-          /* DEDICATED PAGE: Full Categorized Certificate Image Grid */
+          /* DEDICATED PAGE: Clean, Level Framed Certificate Grid */
           categories.map((catGroup, gIdx) => (
             <div key={gIdx} className="space-y-4">
-              <h3 className="text-[10px] font-mono text-base-content/70 uppercase tracking-widest px-1">
+              <h3 className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest px-1">
                 {catGroup.name}
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {catGroup.certs.map((cert) => (
                   <div
                     key={cert.id}
                     onClick={() => setSelectedCertModal(cert)}
-                    className={`
-                      group rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 
-                      cursor-pointer relative border border-base-300/40 bg-base-200/30
-                      ${cert.rotation} hover:rotate-0 hover:scale-105 hover:-translate-y-2 hover:z-20
-                    `}
+                    className="card card-sm group cursor-pointer bg-base-100/85 border border-base-300/60 hover:border-accent/60 hover:-translate-y-1 shadow-xs hover:shadow-lg transition-all duration-200 overflow-hidden"
                   >
-                    <img 
-                      src={cert.image} 
-                      alt={cert.title}
-                      className="w-full h-48 object-cover object-top rounded-2xl group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl">
-                      <span className="btn btn-neutral btn-xs font-mono text-[10px] gap-1 shadow-md">
-                        <Eye size={12} />
-                        Preview
+                    <figure className="relative aspect-[4/3] bg-base-200/60 p-2.5 overflow-hidden border-b border-base-300/40">
+                      <img
+                        src={cert.image}
+                        alt={cert.title}
+                        loading="lazy"
+                        className="w-full h-full object-contain rounded-md group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="btn btn-ink btn-xs font-mono text-[10px] gap-1 shadow-md rounded-lg">
+                          <Eye size={12} />
+                          Preview
+                        </span>
+                      </div>
+                    </figure>
+                    <div className="card-body gap-1.5 p-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-base-content/60 truncate">
+                          {cert.issuer}
+                        </span>
+                        {cert.verifyUrl && (
+                          <span className="badge badge-xs badge-soft font-mono text-[9px] text-accent border-accent/30">
+                            Verified
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="font-sans font-semibold text-sm text-base-content leading-snug line-clamp-2">
+                        {cert.title}
+                      </h4>
+                      <span className="font-mono text-[10px] text-base-content/60">
+                        {cert.date}
                       </span>
                     </div>
                   </div>
@@ -369,7 +386,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
         <div className="mt-8 text-center sm:text-right">
           <button
             onClick={() => onNavigate('certifications')}
-            className="btn btn-neutral btn-sm font-mono text-xs gap-2 rounded-xl group"
+            className="btn btn-ink btn-sm font-mono text-xs gap-2 rounded-xl group"
           >
             <span>View All Certifications ({allCerts.length})</span>
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -412,7 +429,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
                 />
               </div>
 
-              <p className="text-xs leading-relaxed text-base-content/80">
+              <p className="text-sm leading-relaxed text-base-content/80">
                 {selectedCertModal.description}
               </p>
 
@@ -439,7 +456,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
                 )}
                 <button 
                   onClick={() => setSelectedCertModal(null)}
-                  className="btn btn-sm btn-neutral font-mono text-xs"
+                  className="btn btn-sm btn-ink font-mono text-xs rounded-lg"
                 >
                   Close Preview
                 </button>

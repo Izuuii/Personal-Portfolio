@@ -9,12 +9,12 @@ import {
   Phone,
   Menu,
   X,
-  ExternalLink,
   FileDown,
   Download
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import ThemeController from './ThemeController';
+import AgentPlayground from './AgentPlayground';
 import { pathOf } from '../usePage';
 
 export default function Sidebar({ currentPage, setCurrentPage }) {
@@ -36,7 +36,7 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
   return (
     <>
       {/* Mobile Top Navbar */}
-      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-base-100/90 backdrop-blur-md px-4 py-3 flex items-center justify-between shadow-xs">
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-base-100/90 backdrop-blur-md border-b border-base-300/40 px-4 py-3 flex items-center justify-between">
         <div
           onClick={() => handleNavClick('home')}
           className="flex items-center gap-3 cursor-pointer"
@@ -73,12 +73,12 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
 
       {/* Sidebar Container */}
       <aside className={`
-        fixed top-0 bottom-0 left-0 z-50 w-56 lg:w-60 bg-base-100 flex flex-col justify-between p-4 transition-transform duration-300 ease-in-out
+        fixed top-0 bottom-0 left-0 z-50 w-56 lg:w-60 bg-base-100 lg:border-r lg:border-base-300/40 flex flex-col justify-between p-4 overflow-y-auto transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         pt-16 lg:pt-6
       `}>
         {/* Brand / Profile Header */}
-        <div className="space-y-4">
+        <div className="space-y-4 shrink-0">
           <div
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-3 pb-3 cursor-pointer group"
@@ -156,66 +156,71 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
           </nav>
         </div>
 
-        {/* Bottom Section */}
-        <div className="space-y-4 pt-4 border-t border-base-300/40">
-          {/* Quick Contact Info */}
-          <div className="space-y-1.5 text-[11px] font-mono">
-            <a
-              href="/Dan-Denver-De-Leon-Resume.pdf"
-              download="DAN_DENVER_DE_LEON_RESUME.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-base-content hover:text-base-content transition-colors font-medium bg-base-200/50 hover:bg-base-200 px-2 py-1.5 rounded-lg border border-base-300/40 shadow-2xs"
-            >
-              <FileDown size={13} className="shrink-0 text-accent" />
-              <span>Resume (PDF)</span>
-              <Download size={11} className="ml-auto opacity-60" />
-            </a>
-            <a
-              href="mailto:denverdeleon21@gmail.com"
-              className="flex items-center gap-2 text-base-content/70 hover:text-base-content transition-colors truncate px-1 py-0.5"
-            >
-              <Mail size={12} className="shrink-0" />
-              <span className="truncate">denverdeleon21@gmail.com</span>
-            </a>
-            <a
-              href="tel:+639982323125"
-              className="flex items-center gap-2 text-base-content/70 hover:text-base-content transition-colors truncate px-1 py-0.5"
-            >
-              <Phone size={12} className="shrink-0" />
-              <span>+63 998 232 3125</span>
-            </a>
-            <a
-              href="https://github.com/Izuuii"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-base-content/70 hover:text-base-content transition-colors px-1 py-0.5"
-            >
-              <GithubIcon size={12} className="shrink-0" />
-              <span>github.com/Izuuii</span>
-              <ExternalLink size={10} className="ml-auto opacity-50" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/dan-denver-de-leon-1887ab272/"
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-base-content/70 hover:text-base-content transition-colors px-1 py-0.5"
-            >
-              <LinkedinIcon size={12} className="shrink-0" />
-              <span>LinkedIn Profile</span>
-              <ExternalLink size={10} className="ml-auto opacity-50" />
-            </a>
-          </div>
+        {/* Live Claude, Codex & Gemini Playground Panel */}
+        <AgentPlayground />
 
-          {/* Theme Switcher & Mute Bar */}
-          <div className="pt-2 flex items-center justify-between border-t border-base-300/30">
+        {/* Bottom Section */}
+        <div className="space-y-3 pt-4 border-t border-base-300/40 shrink-0">
+          {/* Quick Resume & Compact Social Row (avoids duplicating full Hero links) */}
+          <a
+            href="/Dan-Denver-De-Leon-Resume.pdf"
+            download="DAN_DENVER_DE_LEON_RESUME.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-2 text-[11px] font-mono text-base-content hover:border-accent/60 transition-colors font-medium bg-base-200/50 hover:bg-base-200 px-2.5 py-2 rounded-lg border border-base-300/50 shadow-2xs"
+          >
+            <FileDown size={13} className="shrink-0 text-accent" />
+            <span>Resume (PDF)</span>
+            <Download size={11} className="ml-auto opacity-60" />
+          </a>
+
+          {/* Compact Social Icons + Theme Switcher */}
+          <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center gap-1">
+              <a
+                href="mailto:denverdeleon21@gmail.com"
+                className="btn btn-ghost btn-xs btn-square text-base-content/70 hover:text-accent tooltip tooltip-top"
+                data-tip="Email"
+                aria-label="Email Dan Denver"
+              >
+                <Mail size={14} />
+              </a>
+              <a
+                href="tel:+639982323125"
+                className="btn btn-ghost btn-xs btn-square text-base-content/70 hover:text-accent tooltip tooltip-top"
+                data-tip="+63 998 232 3125"
+                aria-label="Call Dan Denver"
+              >
+                <Phone size={14} />
+              </a>
+              <a
+                href="https://github.com/Izuuii"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost btn-xs btn-square text-base-content/70 hover:text-accent tooltip tooltip-top"
+                data-tip="GitHub"
+                aria-label="GitHub Profile"
+              >
+                <GithubIcon size={14} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/dan-denver-de-leon-1887ab272/"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost btn-xs btn-square text-base-content/70 hover:text-accent tooltip tooltip-top"
+                data-tip="LinkedIn"
+                aria-label="LinkedIn Profile"
+              >
+                <LinkedinIcon size={14} />
+              </a>
+            </div>
             <ThemeController />
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-[10px] font-mono text-base-content/70 flex items-center justify-between">
+          <div className="text-[10px] font-mono text-base-content/60 pt-2 border-t border-base-300/30 flex items-center justify-between">
             <span>© 2026 Dan Denver</span>
-            <span>v1.0.0</span>
+            <span>v1.1.0</span>
           </div>
         </div>
       </aside>

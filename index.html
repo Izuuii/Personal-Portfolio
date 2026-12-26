@@ -2,6 +2,15 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var mode = localStorage.getItem('themeMode') || 'system';
+        var theme = mode === 'system'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : mode;
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/avatar.png" />
     <link rel="apple-touch-icon" href="/avatar.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,12 +27,12 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Dan Denver De Leon, AI-Native Front-End and Full Stack Developer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Geist & Geist Mono only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-base-100 text-base-content font-sans selection:bg-neutral selection:text-neutral-content antialiased min-h-screen">
+  <body class="bg-base-100 text-base-content font-sans antialiased min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

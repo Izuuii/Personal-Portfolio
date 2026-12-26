@@ -151,23 +151,25 @@ export default function EngineIllustration({ alt }) {
   }, [near]);
 
   return (
-    <div ref={frame} className="relative aspect-square overflow-hidden bg-white" role="img" aria-label={alt}>
-      <img src="/projects_engine.png" alt="" className={`absolute inset-0 w-full h-full ${live ? 'opacity-0' : ''}`} />
+    <div ref={frame} className="engine-frame relative aspect-square overflow-hidden" role="img" aria-label={alt}>
+      <img src="/projects_engine.png" alt="" className={`engine-monochrome absolute inset-0 w-full h-full ${live ? 'opacity-0' : ''}`} />
       {near && (
         <div ref={rig} aria-hidden="true" className={`absolute left-0 top-0 origin-top-left ${live ? '' : 'invisible'}`} style={{ width: 1024, height: 1024 }}>
-          {BEHIND.map((l) => <Layer key={l[0]} layer={l} />)}
-          <svg data-piece="joints" className="absolute inset-0" width="1024" height="1024" fill="none" stroke="#000" strokeWidth="3.2">
-            <path d="M345 264 V284 H354.5 V264" fill="#fff" stroke="none" />
-            <path d="M345.2 264 V284 M354.6 264 V284" />
-            {PINS.map((p) => (
-              <g key={p.join()}>
-                <path fill="#fff" stroke="none" opacity="0" />
-                <path data-pin="" opacity="0" />
-              </g>
-            ))}
-          </svg>
-          {FRONT.map((l) => <Layer key={l[0]} layer={l} />)}
-          <svg data-flows="" className="absolute inset-0" width="1024" height="1024" fill="none" stroke="#e8471c" strokeWidth="10" strokeLinecap="round">
+          <div className="engine-monochrome absolute inset-0">
+            {BEHIND.map((l) => <Layer key={l[0]} layer={l} />)}
+            <svg data-piece="joints" className="absolute inset-0" width="1024" height="1024" fill="none" stroke="#000" strokeWidth="3.2">
+              <path d="M345 264 V284 H354.5 V264" fill="#fff" stroke="none" />
+              <path d="M345.2 264 V284 M354.6 264 V284" />
+              {PINS.map((p) => (
+                <g key={p.join()}>
+                  <path fill="#fff" stroke="none" opacity="0" />
+                  <path data-pin="" opacity="0" />
+                </g>
+              ))}
+            </svg>
+            {FRONT.map((l) => <Layer key={l[0]} layer={l} />)}
+          </div>
+          <svg data-flows="" className="absolute inset-0" width="1024" height="1024" fill="none" stroke="var(--color-accent)" strokeWidth="10" strokeLinecap="round">
             {FLOWS.map((d) => <path key={d} data-flow="" d={d} strokeDasharray="0.1 43.9" />)}
           </svg>
         </div>

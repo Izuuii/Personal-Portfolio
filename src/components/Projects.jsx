@@ -314,7 +314,7 @@ export default function Projects({ isPreview = false, onNavigate }) {
   const categories = ['All', 'AI & Systems', 'Full Stack', 'Front-End', 'IoT & Capstone', 'Commissions', 'Mobile App'];
 
   const displayedProjects = isPreview
-    ? projects.slice(0, 4)
+    ? projects.filter(p => p.featured)
     : (selectedFilter === 'All' ? projects : projects.filter(p => p.category === selectedFilter));
 
   return (
@@ -339,7 +339,7 @@ export default function Projects({ isPreview = false, onNavigate }) {
             <span><span className="text-accent">01</span> — projects & engineering craft</span>
             <span className="h-0.5 w-6 bg-accent inline-block" />
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-base-content uppercase font-sans mt-1">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
             {isPreview ? 'Featured Projects' : 'All Projects & Works'}
           </h2>
         </div>
@@ -387,20 +387,25 @@ export default function Projects({ isPreview = false, onNavigate }) {
                 )}
               </div>
 
-              <p className="text-xs text-base-content/70 leading-relaxed font-sans line-clamp-2">
+              <p className="text-sm text-base-content/75 leading-relaxed font-sans line-clamp-2">
                 {project.subtitle}
               </p>
 
-              {/* Tech Stack Pills */}
+              {/* Tech Stack Pills (capped on row for visual clarity; full stack in modal) */}
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {project.stack.map((tech, idx) => (
+                {project.stack.slice(0, 5).map((tech, idx) => (
                   <span
                     key={idx}
-                    className="font-mono text-[10px] text-base-content/70 bg-base-200/80 px-2 py-0.5 rounded-md"
+                    className="font-mono text-[11px] text-base-content/75 bg-base-200/80 px-2 py-0.5 rounded-md"
                   >
                     {tech}
                   </span>
                 ))}
+                {project.stack.length > 5 && (
+                  <span className="font-mono text-[11px] text-base-content/60 bg-base-200/50 px-2 py-0.5 rounded-md">
+                    +{project.stack.length - 5}
+                  </span>
+                )}
               </div>
             </div>
 
@@ -415,7 +420,7 @@ export default function Projects({ isPreview = false, onNavigate }) {
                 </div>
               </div>
 
-              <button className="btn btn-neutral btn-xs font-mono text-[11px] gap-1 group-hover:translate-x-0.5 transition-transform">
+              <button className="btn btn-ink btn-xs font-mono text-[11px] gap-1 group-hover:translate-x-0.5 transition-transform rounded-lg">
                 <span>Details</span>
                 <ExternalLink size={11} />
               </button>
@@ -450,18 +455,18 @@ export default function Projects({ isPreview = false, onNavigate }) {
             <span className="badge badge-neutral font-mono text-[10px] uppercase tracking-wider">
               Agentic Engineering & Craft
             </span>
-            <h3 className="text-xl font-bold tracking-tight text-base-content uppercase">
-              HOW I ENGINEER WITH AGENTS & SKILLS
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-base-content">
+              How I Engineer with Agents &amp; Skills
             </h3>
-            <p className="text-xs text-base-content/80 leading-relaxed font-sans">
-              I use AI coding agents every day, with rules around them. I write <span className="font-semibold text-base-content">modular agent skills</span> (<code className="text-accent font-mono text-[11px] bg-base-100 px-1 py-0.5 rounded">.agents/skills</code>) and connect tools through <span className="font-semibold text-base-content">MCP</span>, so agents like <span className="font-semibold text-base-content">Claude, Cursor, and Antigravity</span> follow each project's patterns. Tests, automated checks, and human review decide what gets merged.
+            <p className="text-sm text-base-content/80 leading-relaxed font-sans">
+              I use AI coding agents every day, with rules around them. I write <span className="font-semibold text-base-content">modular agent skills</span> (<code className="text-accent font-mono text-xs bg-base-100/90 px-1.5 py-0.5 rounded">.agents/skills</code>) and connect tools through <span className="font-semibold text-base-content">MCP</span>, so agents like <span className="font-semibold text-base-content">Claude, Cursor, and Antigravity</span> follow each project's patterns. Tests, automated checks, and human review decide what gets merged.
             </p>
-            <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px] text-base-content/70">
-              <span className="bg-base-100 px-2 py-0.5 rounded border border-base-300/60 font-semibold">MODULAR AGENT SKILLS</span>
-              <span className="bg-base-100 px-2 py-0.5 rounded border border-base-300/60 font-semibold">AGENTIC WORKFLOWS</span>
-              <span className="bg-base-100 px-2 py-0.5 rounded border border-base-300/60 font-semibold">MCP TOOL CALLING</span>
-              <span className="bg-base-100 px-2 py-0.5 rounded border border-base-300/60 font-semibold">STATE CACHING</span>
-              <span className="bg-base-100 px-2 py-0.5 rounded border border-base-300/60 font-semibold">REST & WEBSOCKET APIS</span>
+            <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px] text-base-content/75">
+              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">MODULAR AGENT SKILLS</span>
+              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">AGENTIC WORKFLOWS</span>
+              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">MCP TOOL CALLING</span>
+              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">STATE CACHING</span>
+              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">REST &amp; WEBSOCKET APIS</span>
             </div>
           </div>
         </div>
@@ -472,7 +477,7 @@ export default function Projects({ isPreview = false, onNavigate }) {
         <div className="mt-8 text-center sm:text-right">
           <button
             onClick={() => onNavigate('projects')}
-            className="btn btn-neutral btn-sm font-mono text-xs gap-2 rounded-xl group"
+            className="btn btn-ink btn-sm font-mono text-xs gap-2 rounded-xl group"
           >
             <span>View All Works ({projects.length})</span>
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />

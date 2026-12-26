@@ -95,11 +95,11 @@ export default function Experience({ isPreview = false, onNavigate }) {
           <span><span className="text-accent">02</span> — experience</span>
           <span className="h-0.5 w-6 bg-accent inline-block" />
         </div>
-        <h2 className="text-3xl font-bold tracking-tight text-base-content lowercase font-sans mt-1">
-          {isPreview ? 'Work Experience & OJT' : 'experience'}
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+          {isPreview ? 'Work Experience' : 'Experience & Career'}
         </h2>
-        <p className="text-xs font-mono text-base-content/70 mt-2 max-w-2xl leading-relaxed">
-          Full-stack engineering & software development — from enterprise ride-hailing & web apps to freelance commissions & OJT contributions.
+        <p className="text-sm text-base-content/70 mt-1.5 max-w-2xl leading-relaxed font-sans">
+          Full-stack engineering &amp; software development — from AI healthcare platforms and ride-hailing telemetry to freelance commissions.
         </p>
       </div>
 
@@ -112,13 +112,16 @@ export default function Experience({ isPreview = false, onNavigate }) {
               onClick={() => onNavigate && onNavigate('experience')}
               className="py-4 font-mono flex items-center justify-between gap-4 group cursor-pointer hover:bg-base-200/30 px-2 rounded-lg transition-colors"
             >
-              <span className="text-xs text-base-content/70 group-hover:text-accent transition-colors w-16 shrink-0">
+              <span className="text-xs text-base-content/70 group-hover:text-accent transition-colors w-28 sm:w-32 shrink-0 whitespace-nowrap">
                 {exp.year}
               </span>
-              <span className="font-sans font-bold text-sm text-base-content flex-1">
+              <span className="font-sans font-bold text-sm text-base-content flex-1 min-w-0">
                 {exp.role}
+                <span className="block sm:hidden font-mono font-normal text-[11px] text-base-content/70 mt-0.5">
+                  {exp.company}
+                </span>
               </span>
-              <span className="text-xs text-base-content/70 text-right shrink-0">
+              <span className="text-xs text-base-content/70 text-right shrink-0 hidden sm:inline">
                 {exp.company}
               </span>
             </div>
@@ -161,7 +164,7 @@ export default function Experience({ isPreview = false, onNavigate }) {
               </div>
 
               {/* Description Paragraphs / Bullet Highlights */}
-              <div className="mt-3 space-y-2 text-xs leading-relaxed text-base-content/75 font-sans">
+              <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-base-content/80 font-sans">
                 {exp.description.map((paragraph, pIdx) => (
                   <p key={pIdx}>
                     {paragraph}
@@ -190,7 +193,7 @@ export default function Experience({ isPreview = false, onNavigate }) {
         <div className="mt-8 text-center sm:text-right">
           <button
             onClick={() => onNavigate('experience')}
-            className="btn btn-neutral btn-sm font-mono text-xs gap-2 rounded-xl group"
+            className="btn btn-ink btn-sm font-mono text-xs gap-2 rounded-xl group"
           >
             <span>View Full Experience History ({experiences.length})</span>
             <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />

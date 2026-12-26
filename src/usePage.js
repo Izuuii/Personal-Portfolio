@@ -31,7 +31,7 @@ export function usePage() {
   const goTo = useCallback((next) => {
     if (pathOf(next) !== window.location.pathname) window.history.pushState(null, '', pathOf(next));
     setPage(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   return [page, goTo];

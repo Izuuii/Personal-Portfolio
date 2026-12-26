@@ -43,10 +43,15 @@ export default function GithubContributions({ username = 'Izuuii' }) {
   return (
     <section id="github" className="py-10">
       {/* Top Section Header with Username Link */}
-      <div className="flex items-center justify-between mb-8">
-        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
-          <span><span className="text-accent">04</span> — github</span>
-          <span className="h-0.5 w-6 bg-accent inline-block" />
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
+            <span><span className="text-accent">04</span> — github</span>
+            <span className="h-0.5 w-6 bg-accent inline-block" />
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+            GitHub Activity
+          </h2>
         </div>
 
         <div className="flex items-center gap-4">

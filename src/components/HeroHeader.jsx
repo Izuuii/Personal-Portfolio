@@ -67,45 +67,45 @@ export default function HeroHeader() {
           </p>
 
           {/* Quick Contact & Resource Links Bar */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono">
+          <div className="flex flex-wrap items-center gap-2.5 pt-2 text-xs font-mono">
             <a
               href="/Dan-Denver-De-Leon-Resume.pdf"
               download="DAN_DENVER_DE_LEON_RESUME.pdf"
               target="_blank"
               rel="noreferrer"
-              className="btn btn-neutral btn-xs gap-1.5 font-mono text-[11px] tracking-wider shadow-xs"
+              className="btn btn-ink btn-sm gap-1.5 font-mono text-xs tracking-wider shadow-xs rounded-lg"
             >
-              <FileDown size={12} />
+              <FileDown size={14} />
               Resume (CV)
-              <Download size={10} />
+              <Download size={11} />
+            </a>
+            <button
+              onClick={handleCopyEmail}
+              className="btn btn-outline btn-sm gap-1.5 font-mono text-xs rounded-lg border-base-300 hover:border-accent hover:bg-transparent hover:text-accent"
+            >
+              {copied ? <Check size={14} className="text-accent" /> : <Mail size={14} />}
+              <span>{copied ? 'Copied Email' : 'Email Me'}</span>
+            </button>
+            <a
+              href="https://github.com/Izuuii"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-ghost btn-sm bg-base-200/70 hover:bg-base-200 gap-1.5 font-mono text-xs rounded-lg"
+            >
+              <GithubIcon size={13} />
+              GitHub
+              <ArrowUpRight size={11} />
             </a>
             <a
               href="https://www.linkedin.com/in/dan-denver-de-leon-1887ab272/"
               target="_blank"
               rel="noreferrer"
-              className="btn btn-outline btn-xs gap-1.5 tracking-wider font-mono text-[11px]"
+              className="btn btn-ghost btn-sm bg-base-200/70 hover:bg-base-200 gap-1.5 font-mono text-xs rounded-lg"
             >
-              <LinkedinIcon size={12} />
+              <LinkedinIcon size={13} />
               LinkedIn
-              <ArrowUpRight size={10} />
+              <ArrowUpRight size={11} />
             </a>
-            <a
-              href="https://github.com/Izuuii"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-outline btn-xs gap-1.5 font-mono text-[11px]"
-            >
-              <GithubIcon size={12} />
-              GitHub
-              <ArrowUpRight size={10} />
-            </a>
-            <button
-              onClick={handleCopyEmail}
-              className="btn btn-ghost btn-xs bg-base-200/60 gap-1.5 font-mono text-[11px]"
-            >
-              {copied ? <Check size={12} className="text-accent" /> : <Mail size={12} />}
-              <span>{copied ? 'Copied Email' : 'Email Me'}</span>
-            </button>
           </div>
         </div>
       </div>

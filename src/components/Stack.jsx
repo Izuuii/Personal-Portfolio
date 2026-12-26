@@ -1,37 +1,19 @@
-import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 
 export default function Stack({ isPreview = false, onNavigate }) {
   const previewPills = [
-    'Next.js 15',
-    'React 19',
     'TypeScript',
-    'Anti-Gravity',
-    'Claude',
-    'MCPs',
-    'Three.js',
+    'React 19',
+    'Next.js 15',
     'Python',
     'FastAPI',
-    'Django',
-    'Supabase',
-    'pgvector',
-    'GSAP',
     'Node.js',
-    'Express',
-    'Laravel',
     'PostgreSQL',
-    'MongoDB',
+    'Supabase',
     'Tailwind CSS',
-    'DaisyUI',
-    'Radix UI',
-    'Zod',
-    'Vercel AI SDK',
-    'JIRA',
-    'Zustand',
-    'WebSockets',
-    'AWS S3',
-    'Arduino',
-    'TanStack Query'
+    'Claude Code',
+    'MCPs',
+    'Three.js'
   ];
 
   const fullStackCategories = [
@@ -152,10 +134,10 @@ export default function Stack({ isPreview = false, onNavigate }) {
           <span><span className="text-accent">03</span> — stack</span>
           <span className="h-0.5 w-6 bg-accent inline-block" />
         </div>
-        <h2 className="text-3xl font-bold tracking-tight text-base-content lowercase font-sans mt-1">
-          {isPreview ? 'Stack' : 'tech stack'}
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+          {isPreview ? 'Core Stack' : 'Tech Stack'}
         </h2>
-        <p className="text-xs font-mono text-base-content/70 mt-2 max-w-2xl leading-relaxed">
+        <p className="text-sm text-base-content/70 mt-1.5 max-w-2xl leading-relaxed font-sans">
           The tools, frameworks, and platforms I reach for — across the front end, back end, cloud, IoT, and AI integrations.
         </p>
       </div>
@@ -174,9 +156,9 @@ export default function Stack({ isPreview = false, onNavigate }) {
           {onNavigate && (
             <button
               onClick={() => onNavigate('stack')}
-              className="kbd font-mono text-xs px-3 py-1.5 bg-transparent border border-dashed border-base-300 rounded-lg text-base-content/70 hover:text-base-content hover:border-base-content transition-all cursor-pointer"
+              className="kbd font-mono text-xs px-3 py-1.5 bg-transparent border border-dashed border-base-300 rounded-lg text-base-content/75 hover:text-accent hover:border-accent transition-all cursor-pointer"
             >
-              + more
+              + full stack ({fullStackCategories.reduce((sum, g) => sum + g.skills.length, 0)} tools)
             </button>
           )}
         </div>
