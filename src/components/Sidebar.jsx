@@ -148,7 +148,7 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
         </div>
 
         {/* Live Claude, Codex & Gemini Playground Panel */}
-        <AgentPlayground />
+        <AgentPlayground currentPage={currentPage} />
 
         {/* Bottom Section */}
         <div className="space-y-3 pt-4 border-t border-dotted border-base-300/70 shrink-0">

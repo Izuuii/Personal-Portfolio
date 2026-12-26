@@ -6,6 +6,8 @@ const AGENTS = [
     id: 'claude',
     label: 'claude',
     color: '#D97757',
+    emotes: ['pr✓', 'mcp', 'ship', 'diff'],
+    clickLog: 'claude: ship it ✓',
     startX: 0.30,
     startY: 0.28,
     vx: 26,
@@ -15,8 +17,10 @@ const AGENTS = [
     id: 'codex',
     label: 'codex',
     color: '#647EFF',
+    emotes: ['>_', 'run✓', 'test', 'fix'],
+    clickLog: 'codex: patch applied',
     startX: 0.72,
-    startY: 0.52,
+    startY: 0.50,
     vx: -24,
     vy: 22,
   },
@@ -24,8 +28,10 @@ const AGENTS = [
     id: 'gemini',
     label: 'gemini',
     color: '#9B72CB',
+    emotes: ['✦', 'ctx+', 'plan', 'sync'],
+    clickLog: 'gemini: context++',
     startX: 0.42,
-    startY: 0.78,
+    startY: 0.72,
     vx: 22,
     vy: -26,
   },
@@ -38,12 +44,25 @@ const PAIRS = [
 ];
 
 const PAIR_LABELS = ['claude ↔ codex', 'codex ↔ gemini', 'gemini ↔ claude'];
+const PAIR_LOGS = [
+  'claude → codex: diff ok',
+  'codex → gemini: spec parsed',
+  'gemini → claude: ctx synced',
+];
+
+const PAGE_LOGS = {
+  home: 'loaded /home overview',
+  projects: 'inspecting /projects',
+  experience: 'tracing /experience',
+  stack: 'mounting 64 stack tools',
+  certifications: 'verifying 15 creds',
+};
 
 const LINK_DISTANCE = 128;
 const MIN_SEPARATION = 48;
 const PAD_X = 28;
-const PAD_TOP = 38;
-const PAD_BOTTOM = 26;
+const PAD_TOP = 42;
+const PAD_BOTTOM = 44;
 const MAX_SPEED = 62;
 const MIN_SPEED = 18;
 
@@ -56,18 +75,22 @@ function quadPoint(x1, y1, cx, cy, x2, y2, t) {
 }
 
 /**
- * Interactive sidebar sandbox where Claude (pixel Clawd), Codex (blue cloud >_),
- * and Gemini roam, form live sync beams, exchange signal sparks, gather in
- * collaborative orbits, and playfully react to hover & clicks.
+ * Interactive retro dot-matrix sidebar sandbox where Claude, Codex, and Gemini
+ * roam, exchange circular-dot LED beams, pop micro-emotes, log live status,
+ * react to route navigation, and respond to cursor hover & direct clicks.
  */
-export default function AgentPlayground() {
+export default function AgentPlayground({ currentPage = 'home' }) {
   const stageRef = useRef(null);
   const nodeRefs = useRef([]);
+  const emoteRefs = useRef([]);
   const statusRef = useRef(null);
+  const logRef = useRef(null);
   const tetherRefs = useRef([]);
   const gradRefs = useRef([]);
   const packetRefs = useRef([]);
   const rippleRefs = useRef([]);
+  const reactToPageRef = useRef(null);
+  const prevPageRef = useRef(currentPage);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -79,16 +102,20 @@ export default function AgentPlayground() {
 
     const bodies = AGENTS.map((a, i) => ({
       x: width * a.startX,
-      y: Math.max(PAD_TOP, height * a.startY),
+      y: Math.max(PAD_TOP, Math.min(height - PAD_BOTTOM, height * a.startY)),
       vx: a.vx,
       vy: a.vy,
       energy: 0,
       hop: 0,
       wanderPhase: i * 2.1 + 0.5,
+      emoteTimer: 0,
+      emoteIndex: 0,
     }));
 
     const ripples = [0, 1, 2].map(() => ({ active: false, x: 0, y: 0, t: 0, color: '#D97757' }));
     let rippleCursor = 0;
+    let emoteCooldown = 1.6;
+    let logLockUntil = 0;
 
     const spawnRipple = (x, y, color) => {
       const r = ripples[rippleCursor % ripples.length];
@@ -100,11 +127,8 @@ export default function AgentPlayground() {
       r.color = color;
     };
 
-    const pointer = { x: 0, y: 0, active: false };
-    let syncTimer = 5.5;
-    let syncRemaining = 0;
-    let syncCenter = { x: width * 0.5, y: height * 0.54 };
     let lastStatus = '';
+    let lastLog = '';
 
     const setStatus = (text) => {
       if (text !== lastStatus && statusRef.current) {
@@ -113,11 +137,55 @@ export default function AgentPlayground() {
       }
     };
 
+    const setLog = (text, holdSeconds = 0, nowTime = 0) => {
+      if (holdSeconds > 0) {
+        logLockUntil = nowTime + holdSeconds;
+      } else if (nowTime < logLockUntil) {
+        return;
+      }
+      if (text !== lastLog && logRef.current) {
+        lastLog = text;
+        logRef.current.textContent = text;
+      }
+    };
+
+    const triggerEmote = (agentIdx, customText = null, duration = 1.35) => {
+      const b = bodies[agentIdx];
+      const el = emoteRefs.current[agentIdx];
+      if (!b || !el) return;
+      const agent = AGENTS[agentIdx];
+      const text = customText || agent.emotes[b.emoteIndex % agent.emotes.length];
+      b.emoteIndex += 1;
+      b.emoteTimer = duration;
+      el.textContent = text;
+      el.classList.add('is-visible');
+    };
+
+    const pointer = { x: 0, y: 0, active: false };
+    let syncTimer = 5.5;
+    let syncRemaining = 0;
+    let syncCenter = { x: width * 0.5, y: height * 0.5 };
+    let elapsed = 0;
+
     const pickSyncSpot = () => {
       syncCenter = {
         x: Math.max(PAD_X + 26, Math.min(width - PAD_X - 26, width * (0.38 + Math.random() * 0.24))),
-        y: Math.max(PAD_TOP + 26, Math.min(height - PAD_BOTTOM - 26, height * (0.38 + Math.random() * 0.28))),
+        y: Math.max(PAD_TOP + 26, Math.min(height - PAD_BOTTOM - 26, height * (0.36 + Math.random() * 0.28))),
       };
+    };
+
+    // React when user switches portfolio pages from the Sidebar
+    reactToPageRef.current = (page) => {
+      const msg = PAGE_LOGS[page] || `opened /${page}`;
+      setLog(msg, 2.8, elapsed);
+      setStatus(`/${page}`);
+      if (stillQuery.matches) return;
+      syncCenter = { x: width * 0.5, y: Math.max(PAD_TOP + 24, height * 0.48) };
+      syncRemaining = 1.9;
+      bodies.forEach((b) => { b.hop = 0.01; });
+      const idx = Math.floor(Math.random() * AGENTS.length);
+      triggerEmote(idx, page === 'home' ? '✦' : `/${page.slice(0, 4)}`, 1.45);
+      spawnRipple(syncCenter.x, syncCenter.y, AGENTS[idx].color);
     };
 
     const renderFrame = (time) => {
@@ -126,15 +194,14 @@ export default function AgentPlayground() {
         const el = nodeRefs.current[i];
         if (!el) continue;
 
-        // Character-specific motion personality
         const bob = Math.sin(time * (i === 0 ? 5.2 : 2.3) + i * 1.9) * (i === 0 ? 1.8 : 3.2);
-        const hopOffset = -Math.sin(b.hop * Math.PI) * 9;
+        const hopOffset = -Math.sin(b.hop * Math.PI) * 10;
         const tilt = i === 0
           ? Math.max(-7, Math.min(7, b.vx * 0.14))
           : i === 1
             ? Math.sin(time * 1.6 + 1) * 5
             : Math.sin(time * 1.4) * 14 + b.energy * 16;
-        const scale = 1 + b.energy * 0.11 + Math.sin(b.hop * Math.PI) * 0.08;
+        const scale = 1 + b.energy * 0.11 + Math.sin(b.hop * Math.PI) * 0.09;
 
         el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${(b.y + bob + hopOffset).toFixed(1)}px, 0) translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
       }
@@ -177,15 +244,15 @@ export default function AgentPlayground() {
           }
           if (pathEl) {
             pathEl.setAttribute('d', `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
-            pathEl.style.opacity = (0.18 + strength * 0.52).toFixed(3);
-            pathEl.style.strokeDashoffset = `${(-time * 22).toFixed(1)}`;
+            pathEl.style.opacity = (0.24 + strength * 0.56).toFixed(3);
+            pathEl.style.strokeDashoffset = `${(-time * 24).toFixed(1)}`;
           }
 
           const t1 = (time * 0.7 + p * 0.33) % 1;
           const t2 = 1 - ((time * 0.55 + p * 0.61 + 0.5) % 1);
           const pt1 = quadPoint(a.x, a.y, cx, cy, b.x, b.y, t1);
           const pt2 = quadPoint(a.x, a.y, cx, cy, b.x, b.y, t2);
-          const pOp = Math.min(0.95, 0.25 + strength * 0.9);
+          const pOp = Math.min(0.95, 0.3 + strength * 0.9);
 
           if (packetA) {
             packetA.setAttribute('cx', pt1.x.toFixed(1));
@@ -195,7 +262,7 @@ export default function AgentPlayground() {
           if (packetB) {
             packetB.setAttribute('cx', pt2.x.toFixed(1));
             packetB.setAttribute('cy', pt2.y.toFixed(1));
-            packetB.style.opacity = (pOp * 0.8).toFixed(3);
+            packetB.style.opacity = (pOp * 0.82).toFixed(3);
           }
         } else {
           if (pathEl) pathEl.style.opacity = '0';
@@ -206,10 +273,13 @@ export default function AgentPlayground() {
 
       if (syncRemaining > 0 || activeLinks === 3) {
         setStatus('3-way sync');
+        setLog('3-way mcp consensus ✓', 0, time);
       } else if (closestPairIdx >= 0) {
         setStatus(PAIR_LABELS[closestPairIdx]);
+        setLog(PAIR_LOGS[closestPairIdx], 0, time);
       } else {
         setStatus('roaming');
+        setLog('agents roaming...', 0, time);
       }
 
       for (let i = 0; i < ripples.length; i += 1) {
@@ -220,20 +290,20 @@ export default function AgentPlayground() {
           circle.style.opacity = '0';
           continue;
         }
-        const radius = 10 + r.t * 48;
+        const radius = 12 + r.t * 50;
         circle.setAttribute('cx', r.x.toFixed(1));
         circle.setAttribute('cy', r.y.toFixed(1));
         circle.setAttribute('r', radius.toFixed(1));
         circle.setAttribute('stroke', r.color);
-        circle.style.opacity = ((1 - r.t) * 0.45).toFixed(3);
+        circle.style.opacity = ((1 - r.t) * 0.62).toFixed(3);
       }
     };
 
     const renderReduced = () => {
       const spots = [
         [width * 0.32, Math.max(PAD_TOP, height * 0.34)],
-        [width * 0.68, Math.max(PAD_TOP, height * 0.54)],
-        [width * 0.44, Math.max(PAD_TOP, height * 0.74)],
+        [width * 0.68, Math.max(PAD_TOP, height * 0.52)],
+        [width * 0.44, Math.max(PAD_TOP, height * 0.70)],
       ];
       bodies.forEach((b, i) => {
         b.x = spots[i][0];
@@ -245,13 +315,26 @@ export default function AgentPlayground() {
 
     let raf = 0;
     let last = performance.now();
-    let elapsed = 0;
 
     const step = (now) => {
       raf = requestAnimationFrame(step);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       elapsed += dt;
+
+      if (emoteCooldown > 0) emoteCooldown -= dt;
+
+      // Update emote timers
+      for (let i = 0; i < bodies.length; i += 1) {
+        const b = bodies[i];
+        if (b.emoteTimer > 0) {
+          b.emoteTimer -= dt;
+          if (b.emoteTimer <= 0) {
+            b.emoteTimer = 0;
+            emoteRefs.current[i]?.classList.remove('is-visible');
+          }
+        }
+      }
 
       if (syncRemaining > 0) {
         syncRemaining -= dt;
@@ -271,6 +354,8 @@ export default function AgentPlayground() {
           pickSyncSpot();
           syncRemaining = 3.2;
           spawnRipple(syncCenter.x, syncCenter.y, AGENTS[1].color);
+          triggerEmote(Math.floor(Math.random() * AGENTS.length));
+          emoteCooldown = 3.2;
         }
       }
 
@@ -290,6 +375,12 @@ export default function AgentPlayground() {
           targetEnergy[ia] = Math.max(targetEnergy[ia], prox);
           targetEnergy[ib] = Math.max(targetEnergy[ib], prox);
 
+          // Occasional micro-emote when pairing closely
+          if (dist < LINK_DISTANCE * 0.72 && emoteCooldown <= 0) {
+            triggerEmote(Math.random() < 0.5 ? ia : ib);
+            emoteCooldown = 3.0 + Math.random() * 2.2;
+          }
+
           if (dist < MIN_SEPARATION) {
             const nx = dx / dist;
             const ny = dy / dist;
@@ -302,6 +393,10 @@ export default function AgentPlayground() {
               a.hop = 0.01;
               b.hop = 0.01;
               spawnRipple((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, AGENTS[ia].color);
+              if (emoteCooldown <= 0.8) {
+                triggerEmote(ia);
+                emoteCooldown = 2.8;
+              }
             }
           }
         }
@@ -314,10 +409,9 @@ export default function AgentPlayground() {
         b.vx += Math.cos(b.wanderPhase) * 18 * dt;
         b.vy += Math.sin(b.wanderPhase * 1.2) * 18 * dt;
 
-        // Cozy 3-way collaboration orbit
         if (syncRemaining > 0) {
           const orbitAngle = elapsed * 1.15 + (i * Math.PI * 2) / 3;
-          const orbitR = Math.min(44, Math.max(26, Math.min(width, height) * 0.22));
+          const orbitR = Math.min(44, Math.max(26, Math.min(width, height) * 0.21));
           const gx = syncCenter.x + Math.cos(orbitAngle) * orbitR;
           const gy = syncCenter.y + Math.sin(orbitAngle) * orbitR;
           b.vx += (gx - b.x) * 2.4 * dt;
@@ -325,7 +419,6 @@ export default function AgentPlayground() {
           targetEnergy[i] = Math.max(targetEnergy[i], 0.9);
         }
 
-        // Playful cursor attraction / swirl when hovering inside the panel
         if (pointer.active) {
           const dx = pointer.x - b.x;
           const dy = pointer.y - b.y;
@@ -333,7 +426,6 @@ export default function AgentPlayground() {
           if (dist < 130) {
             const nx = dx / dist;
             const ny = dy / dist;
-            // Orbit around pointer smoothly instead of piling on top of it
             const pull = dist > 42 ? 28 : -36;
             const swirl = 34;
             b.vx += (nx * pull - ny * swirl) * dt;
@@ -374,7 +466,7 @@ export default function AgentPlayground() {
       for (let i = 0; i < ripples.length; i += 1) {
         const r = ripples[i];
         if (!r.active) continue;
-        r.t += dt * 1.1;
+        r.t += dt * 1.05;
         if (r.t >= 1) r.active = false;
       }
 
@@ -418,12 +510,39 @@ export default function AgentPlayground() {
     const onClick = (e) => {
       if (stillQuery.matches) return;
       const rect = stage.getBoundingClientRect();
-      const cx = Math.max(PAD_X + 24, Math.min(width - PAD_X - 24, e.clientX - rect.left));
-      const cy = Math.max(PAD_TOP + 24, Math.min(height - PAD_BOTTOM - 24, e.clientY - rect.top));
+      const rawX = e.clientX - rect.left;
+      const rawY = e.clientY - rect.top;
+
+      // Check if user clicked directly on a specific mascot
+      let hitIdx = -1;
+      let hitDist = Infinity;
+      bodies.forEach((b, i) => {
+        const d = Math.hypot(b.x - rawX, b.y - rawY);
+        if (d < 30 && d < hitDist) {
+          hitDist = d;
+          hitIdx = i;
+        }
+      });
+
+      if (hitIdx >= 0) {
+        const target = bodies[hitIdx];
+        target.hop = 0.01;
+        target.energy = 1;
+        triggerEmote(hitIdx, null, 1.5);
+        spawnRipple(target.x, target.y, AGENTS[hitIdx].color);
+        setLog(AGENTS[hitIdx].clickLog, 2.4, elapsed);
+        return;
+      }
+
+      // Otherwise summon all 3 agents to gather at the clicked spot
+      const cx = Math.max(PAD_X + 24, Math.min(width - PAD_X - 24, rawX));
+      const cy = Math.max(PAD_TOP + 24, Math.min(height - PAD_BOTTOM - 24, rawY));
       syncCenter = { x: cx, y: cy };
       syncRemaining = 2.6;
       bodies.forEach((b) => { b.hop = 0.01; });
+      triggerEmote(Math.floor(Math.random() * AGENTS.length), 'sync', 1.3);
       spawnRipple(cx, cy, AGENTS[2].color);
+      setLog('ping · gathering agents', 2.2, elapsed);
     };
 
     const ro = new ResizeObserver(onResize);
@@ -446,30 +565,37 @@ export default function AgentPlayground() {
     };
   }, []);
 
+  // Trigger a lively sync reaction whenever the active portfolio route changes
+  useEffect(() => {
+    if (prevPageRef.current === currentPage) return;
+    prevPageRef.current = currentPage;
+    reactToPageRef.current?.(currentPage);
+  }, [currentPage]);
+
   return (
     <div
       ref={stageRef}
-      title="Click to sync Claude, Codex, and Gemini"
-      className="agent-stage relative flex-1 min-h-[150px] my-3 rounded-xl border border-dotted border-base-300/80 bg-base-200/35 overflow-hidden cursor-pointer select-none"
+      title="Click a mascot or anywhere to sync Claude, Codex, and Gemini"
+      className="agent-stage relative flex-1 min-h-[168px] my-3 rounded-xl border border-dotted border-base-300 bg-base-200/35 overflow-hidden cursor-pointer select-none flex flex-col justify-between"
     >
       {/* Subtle architectural dot grid */}
       <div className="absolute inset-0 bg-halftone-dots opacity-[0.07] pointer-events-none" aria-hidden="true" />
 
       {/* Minimal live status header */}
       <div className="relative z-10 flex items-center justify-between px-2.5 pt-2 pointer-events-none">
-        <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-base-content/55">
+        <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-base-content/60">
           <span className="status-dot" />
           Agents
         </span>
         <span
           ref={statusRef}
-          className="font-mono text-[9px] text-base-content/50 truncate max-w-[110px]"
+          className="font-mono text-[9px] text-base-content/55 truncate max-w-[112px]"
         >
           roaming
         </span>
       </div>
 
-      {/* Live sync tethers, signal packets, and ripples */}
+      {/* Pure circular-dot LED sync tethers, signal packets, and dotted pulse rings */}
       <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
         <defs>
           {PAIRS.map(([ia, ib], idx) => (
@@ -495,20 +621,20 @@ export default function AgentPlayground() {
               ref={(el) => { tetherRefs.current[p] = el; }}
               fill="none"
               stroke={`url(#sidebar-agent-link-${p})`}
-              strokeWidth="1.35"
-              strokeDasharray="3.5 5"
+              strokeWidth="2.3"
+              strokeDasharray="0.1 7.2"
               strokeLinecap="round"
               style={{ opacity: 0 }}
             />
             <circle
               ref={(el) => { packetRefs.current[p * 2] = el; }}
-              r="2.4"
+              r="2.7"
               fill={AGENTS[ia].color}
               style={{ opacity: 0 }}
             />
             <circle
               ref={(el) => { packetRefs.current[p * 2 + 1] = el; }}
-              r="2"
+              r="2.2"
               fill={AGENTS[ib].color}
               style={{ opacity: 0 }}
             />
@@ -520,18 +646,25 @@ export default function AgentPlayground() {
             key={i}
             ref={(el) => { rippleRefs.current[i] = el; }}
             fill="none"
-            strokeWidth="1.25"
+            strokeWidth="2.1"
+            strokeDasharray="0.1 6.5"
+            strokeLinecap="round"
             style={{ opacity: 0 }}
           />
         ))}
       </svg>
 
-      {/* The 3 dot-matrix mascot actors: Claude (Clawd), Codex (cloud >_), Gemini */}
+      {/* The 3 dot-matrix mascot actors with fleeting micro-emote chips */}
       <div
         ref={(el) => { nodeRefs.current[0] = el; }}
         className="agent-actor"
         aria-label="Claude Code"
       >
+        <span
+          ref={(el) => { emoteRefs.current[0] = el; }}
+          className="agent-emote"
+          style={{ '--emote-color': AGENTS[0].color }}
+        />
         <ClaudeIcon width={42} className="drop-shadow-[0_4px_10px_rgba(217,119,87,0.35)]" />
       </div>
 
@@ -540,6 +673,11 @@ export default function AgentPlayground() {
         className="agent-actor"
         aria-label="OpenAI Codex"
       >
+        <span
+          ref={(el) => { emoteRefs.current[1] = el; }}
+          className="agent-emote"
+          style={{ '--emote-color': AGENTS[1].color }}
+        />
         <CodexIcon size={40} className="drop-shadow-[0_4px_12px_rgba(88,112,255,0.35)]" />
       </div>
 
@@ -548,7 +686,20 @@ export default function AgentPlayground() {
         className="agent-actor"
         aria-label="Google Gemini"
       >
+        <span
+          ref={(el) => { emoteRefs.current[2] = el; }}
+          className="agent-emote"
+          style={{ '--emote-color': AGENTS[2].color }}
+        />
         <GeminiIcon size={34} className="drop-shadow-[0_4px_12px_rgba(142,117,255,0.38)]" />
+      </div>
+
+      {/* Live 1-line retro terminal ticker anchoring the bottom of the panel */}
+      <div className="relative z-10 border-t border-dotted border-base-300/80 bg-base-100/55 px-2.5 py-1.5 flex items-center gap-1.5 font-mono text-[9px] text-base-content/65 pointer-events-none">
+        <span className="text-accent font-bold shrink-0" aria-hidden="true">&gt;</span>
+        <span ref={logRef} className="truncate">
+          agents roaming...
+        </span>
       </div>
     </div>
   );
