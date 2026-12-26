@@ -14,15 +14,18 @@ export default function Experience({ isPreview = false, onNavigate }) {
       dateRange: 'DEC 2025 – PRESENT',
       duration: 'CURRENT',
       description: [
-        'Shipped 350+ merged pull requests across 10 repositories and 8 AI-driven pharmaceutical intelligence products, closing 240+ Jira stories, tasks, and bugs in an Agile team.',
-        'Engineered AI chat assistants for a data-intelligence engine and its client-facing SaaS, with SSE and WebSocket answer streaming, dropped-connection recovery, conversation history, and inline citations.',
-        'Built a Knowledge Graph UI on a GPU-accelerated (WebGL) canvas using cosmos.gl, visualizing 14 pharmaceutical data domains with interactive filtering and a node-detail panel.',
-        'Drove the V1 to V2 API migration for a competitive-intelligence SaaS, rewiring authentication, permissions, and core screens to the new API and replacing seven polling loops with a single endpoint.',
-        'Owned the internal admin console for the data-collection infrastructure (Collector Health, Scope Manager), with server-side filtering, pagination, bulk selection, lazy loading, and caching.',
-        'Wrote focused Vitest regression tests for QA-reported bugs and kept PRs small and well documented.',
-        'Built an AI Interviewer frontend from scratch and set up AI-assisted workflows (Claude Code skills, agents, MCPs) that sped up the team\'s delivery.'
+        'Shipped 640+ merged pull requests across 11 repositories of AI-driven pharmaceutical and healthcare products.',
+        'Co-developed a production platform for recording doctor–patient conversations (FastAPI, MongoDB, React), improving its AI pipeline that transcribes audio and removes personal identifiers.',
+        'Made LLM identifier detection more reliable with two parallel Claude passes, prompt changes, and rule-based safety nets that send uncertain recordings to human review.',
+        'Fixed production-critical iPhone Safari recording failures, covering microphone levels, interrupted calls, playback, and on-device storage.',
+        'Built compliance jobs for the platform: nightly signed exports of consent and audit records, a 6-year retention policy, and least-privilege database roles.',
+        'Designed autonomous agents (Claude Code + MCP tools) that turn Jira tickets into pull requests, run QA test cases, and review code, with guardrails and human checkpoints before merge.',
+        'Built 20+ Laravel API features (token login, wallet, forum, surveys, identity checks) and 25 shared Angular components for a healthcare-professional survey platform\'s rebuild.',
+        'Engineered AI chat assistants with SSE and WebSocket answer streaming, dropped-connection recovery, conversation history, and inline source citations.',
+        'Drove a V1 to V2 API migration, replacing seven polling loops with a single endpoint, and built a WebGL knowledge graph (cosmos.gl) spanning 14 pharmaceutical data domains.',
+        'Built an AI Interviewer frontend (React, TypeScript) from scratch.'
       ],
-      skills: ['React.js', 'TypeScript', 'Python', 'FastAPI', 'Docker', 'SSE & WebSockets', 'AI Chat Assistants', 'Knowledge Graph Canvas', 'Claude Code, Agents & MCPs', 'Vitest', 'Tailwind CSS']
+      skills: ['React.js', 'TypeScript', 'Angular', 'Python', 'FastAPI', 'Laravel', 'MongoDB', 'Claude API', 'Speech-to-Text', 'SSE & WebSockets', 'AI Chat Assistants', 'Knowledge Graph Canvas', 'Claude Code, Agents & MCPs', 'Pytest', 'Vitest', 'Docker', 'Tailwind CSS']
     },
     {
       id: 'mk-trading',

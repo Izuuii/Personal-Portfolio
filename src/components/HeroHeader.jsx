@@ -62,7 +62,7 @@ export default function HeroHeader() {
             </h1>
             <p className="text-sm md:text-base font-mono font-medium text-base-content/70 mt-1 flex items-center gap-2">
               <Code2 size={16} className="text-neutral-content/80" />
-              AI ENGINEER | FULL STACK & FRONT-END · AI-NATIVE
+              AI ENGINEER | AGENTIC AI, LLM PIPELINES & FULL STACK
             </p>
           </div>
 
@@ -129,7 +129,7 @@ export default function HeroHeader() {
         </div>
         <div className="relative p-3 rounded-xl bg-base-200/40 border border-base-300/40 overflow-hidden group">
           <div className="absolute inset-0 bg-halftone-grid opacity-20 group-hover:opacity-40 transition-opacity" />
-          <span className="relative z-10 text-base font-extrabold text-base-content block">350+</span>
+          <span className="relative z-10 text-base font-extrabold text-base-content block">640+</span>
           <span className="relative z-10 text-[10px] text-base-content/60 uppercase tracking-widest block">Merged PRs</span>
         </div>
         <div className="relative p-3 rounded-xl bg-base-200/40 border border-base-300/40 overflow-hidden group">

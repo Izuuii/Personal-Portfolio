@@ -43,6 +43,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
         'Next.js 15 (App Router)',
         'React.js 19',
         'React Native',
+        'Angular',
         'Three.js / OGL (WebGL)',
         'Tailwind CSS v4',
         'DaisyUI',
@@ -96,7 +97,9 @@ export default function Stack({ isPreview = false, onNavigate }) {
         'LLM Pair Programming (Claude / Gemini)',
         'Vercel AI SDK',
         'Vector Embeddings (1536-dim)',
+        'Claude API',
         'OpenAI GPT-4o / Gemini APIs',
+        'Speech-to-Text (AssemblyAI, AWS Transcribe)',
         'Oxylabs & Cheerio Web Scraping',
         'Prompt Engineering & Harnesses'
       ]
