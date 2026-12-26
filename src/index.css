@@ -190,7 +190,7 @@ html.theme-switching *::after {
   transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.group:hover > .row-bar, .group:focus-within > .row-bar { transform: scaleY(1); }
+.group:hover > .row-bar, .group:focus-within > .row-bar, .group.is-selected > .row-bar { transform: scaleY(1); }
 
 /* Portrait: free-standing feathered ink dots in both light and dark modes */
 .portrait {

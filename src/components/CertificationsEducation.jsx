@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { 
-  GraduationCap, 
-  Calendar, 
-  CheckCircle2, 
-  ExternalLink, 
-  X, 
-  ArrowLeft, 
+import {
+  GraduationCap,
+  Calendar,
+  CheckCircle2,
+  ExternalLink,
+  X,
+  ArrowLeft,
   ArrowRight,
   Eye
 } from 'lucide-react';
-import BounceCards from './BounceCards';
+import CertFanDeck from './CertFanDeck';
 
 export default function CertificationsEducation({ isPreview = false, onNavigate }) {
   const [selectedCertModal, setSelectedCertModal] = useState(null);
@@ -39,7 +39,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'CLAUDE ACADEMY',
           date: 'November 25, 2026',
           badge: 'Claude Academy',
-          rotation: '-rotate-1',
           image: '/Certs/claude-academy-claude-code-in-action.png',
           verifyUrl: 'https://academy.claude.com/verify/111db99656bb70a0f1d062cee0dd7408',
           description: 'Completed the Claude Code in Action course from Claude Academy.'
@@ -50,7 +49,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'CLAUDE ACADEMY',
           date: 'November 25, 2026',
           badge: 'Claude Academy',
-          rotation: 'rotate-1',
           image: '/Certs/claude-academy-introduction-to-model-context-protocol.png',
           verifyUrl: 'https://academy.claude.com/verify/84065d2d1f7c4afdba8d5ccd5570ac4e',
           description: 'Completed the Introduction to Model Context Protocol (MCP) course from Claude Academy.'
@@ -61,7 +59,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'CLAUDE ACADEMY',
           date: 'November 25, 2026',
           badge: 'Claude Academy',
-          rotation: '-rotate-2',
           image: '/Certs/claude-academy-claude-code-101.png',
           verifyUrl: 'https://academy.claude.com/verify/9a7d2cab4bcfb54b68104ad575591308',
           description: 'Completed the Claude Code 101 course from Claude Academy.'
@@ -77,7 +74,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'ELITEDEVS / CSTC',
           date: '2024',
           badge: '1st Place',
-          rotation: '-rotate-2',
           image: '/Certs/Hackathon1st_Dan Denver M. De Leon (1).png',
           description: 'Awarded 1st Place Champion for outstanding full-stack web application design and execution during competitive hackathon.'
         },
@@ -87,7 +83,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'COMPUTER STUDIES',
           date: '2024',
           badge: 'Champion',
-          rotation: 'rotate-2',
           image: '/Certs/IT_Quiz_Bee_Champion_Dan Denver M. De Leon (1).png',
           description: 'First Place Champion in annual IT & Computer Science Quiz Bee competition.'
         },
@@ -97,7 +92,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'DAN DENVER CREDENTIALS',
           date: '2024',
           badge: 'Verified',
-          rotation: '-rotate-1',
           image: '/Certs/Certificate - Dan Denver De Leon.png',
           description: 'Official certification verifying proficiency in full-stack web architectures, APIs, and modern frontend frameworks.'
         }
@@ -112,7 +106,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'ELITEDEVS COMMUNITY',
           date: '2024',
           badge: 'Participant',
-          rotation: 'rotate-1',
           image: '/Certs/Certificate of Participation_EliteDevs_DELEON (1).png',
           description: 'Recognized for active participation and software contribution in EliteDevs technical summit.'
         },
@@ -122,7 +115,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'CSTC ACADEMY',
           date: 'July 2024',
           badge: 'Workshop',
-          rotation: '-rotate-2',
           image: '/Certs/Dan Denver De Leon Game Development Workshop (July 27-28) - Certificate of Participation.png',
           description: 'Completed intensive 2-day Game Development and interactive logic workshop.'
         },
@@ -132,7 +124,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'CSTC ACADEMY',
           date: 'August 2024',
           badge: 'Workshop',
-          rotation: 'rotate-2',
           image: '/Certs/Dan Denver M. De Leon Data Visualization Workshop (August 3) - Certificate of Participation.png',
           description: 'Completed Data Visualization and dynamic analytics dashboard workshop.'
         },
@@ -142,7 +133,6 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           issuer: 'SKL CREDENTIALS',
           date: '2024',
           badge: 'Verified',
-          rotation: '-rotate-1',
           image: '/Certs/SKL24071817213107968671.png',
           description: 'Verified technical skill accreditation for software development and web design.'
         }
@@ -152,54 +142,54 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
       name: 'ONLINE CERTIFICATIONS',
       certs: [
         {
-          id: 'udemy-react-fullstack',
-          title: 'Full-Stack Web Development',
-          issuer: 'UDEMY ACADEMY',
-          date: '2024',
+          id: 'udemy-react-ai-chatbot',
+          title: 'React.js AI Chatbot (ChatGPT, Gemini & DeepSeek)',
+          issuer: 'UDEMY',
+          date: 'Feb 28, 2025',
           badge: 'Udemy',
-          rotation: '-rotate-1',
-          image: '/Certs/UC-bdaf4a8a-ab88-4edb-8053-d9c2a52fadd4.jpg',
-          description: 'Completed complete Full-Stack Web Development Bootcamp covering React, Node.js, Express, and MongoDB.'
-        },
-        {
-          id: 'udemy-react-frontend',
-          title: 'React & Modern Frontend',
-          issuer: 'UDEMY ACADEMY',
-          date: '2024',
-          badge: 'Udemy',
-          rotation: 'rotate-2',
-          image: '/Certs/UC-43d19dd0-79f1-476f-85c6-54d6812dfec6.jpg',
-          description: 'Certified in modern React.js state management, hooks, and responsive UI design.'
-        },
-        {
-          id: 'udemy-javascript-mastery',
-          title: 'JavaScript ES6+ Masterclass',
-          issuer: 'UDEMY ACADEMY',
-          date: '2024',
-          badge: 'Udemy',
-          rotation: '-rotate-2',
           image: '/Certs/UC-5e9a96e3-b674-4e79-8ad0-7a478fe9adae.jpg',
-          description: 'Mastery certification in JavaScript ES6+, asynchronous programming, and DOM manipulation.'
+          verifyUrl: 'https://ude.my/UC-5e9a96e3-b674-4e79-8ad0-7a478fe9adae',
+          description: 'Built an interactive React.js AI chatbot integrating ChatGPT, Google Gemini, and DeepSeek APIs.'
         },
         {
-          id: 'udemy-rest-api',
-          title: 'REST API & Node.js',
-          issuer: 'UDEMY ACADEMY',
-          date: '2024',
+          id: 'udemy-aws-responsive',
+          title: 'Build & Deploy Responsive Websites on AWS',
+          issuer: 'UDEMY',
+          date: 'March 19, 2026',
           badge: 'Udemy',
-          rotation: 'rotate-1',
+          image: '/Certs/UC-43d19dd0-79f1-476f-85c6-54d6812dfec6.jpg',
+          verifyUrl: 'https://ude.my/UC-43d19dd0-79f1-476f-85c6-54d6812dfec6',
+          description: '13.5-hour course covering building and deploying responsive web applications on AWS.'
+        },
+        {
+          id: 'udemy-html-css-js',
+          title: 'HTML, CSS, & JavaScript — Certification Course',
+          issuer: 'UDEMY',
+          date: 'Jan 6, 2025',
+          badge: 'Udemy',
           image: '/Certs/UC-db1e87b6-9e27-457d-87ec-dc436a7ca8e8.jpg',
-          description: 'Certified in RESTful web API construction, Node.js backend services, and database integration.'
+          verifyUrl: 'https://ude.my/UC-db1e87b6-9e27-457d-87ec-dc436a7ca8e8',
+          description: 'Foundational certification in core HTML, CSS, and JavaScript web development.'
         },
         {
-          id: 'udemy-uiux-tailwind',
-          title: 'UI/UX & Tailwind CSS',
-          issuer: 'UDEMY ACADEMY',
-          date: '2024',
+          id: 'udemy-bootstrap',
+          title: 'HTML, CSS, & Bootstrap — Certification Course',
+          issuer: 'UDEMY',
+          date: 'Oct 2, 2023',
           badge: 'Udemy',
-          rotation: '-rotate-1',
           image: '/Certs/UC-ddfad77d-a85e-46c9-86f8-47a94cf214b7.jpg',
-          description: 'Certification in responsive UI design principles, layout hierarchy, and Tailwind CSS.'
+          verifyUrl: 'https://ude.my/UC-ddfad77d-a85e-46c9-86f8-47a94cf214b7',
+          description: '7-hour course on responsive layout design with HTML, CSS, and Bootstrap.'
+        },
+        {
+          id: 'udemy-html-foundations',
+          title: 'Learn HTML — For Beginners',
+          issuer: 'UDEMY',
+          date: 'Sept 28, 2023',
+          badge: 'Udemy',
+          image: '/Certs/UC-bdaf4a8a-ab88-4edb-8053-d9c2a52fadd4.jpg',
+          verifyUrl: 'https://ude.my/UC-bdaf4a8a-ab88-4edb-8053-d9c2a52fadd4',
+          description: 'Foundational HTML structure and semantic web markup course.'
         }
       ]
     }
@@ -208,32 +198,22 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
   // Flatten all certs
   const allCerts = categories.flatMap(c => c.certs);
 
-  // Top 5 certificates for BounceCards display on Home page (spotlights newest Claude Academy certs + honors)
-  const bounceCerts = [
-    'claude-academy-claude-code-in-action',
+  // Top 5 balanced featured credentials (Claude Code in Action sits front-and-center at index 2)
+  const featuredCerts = [
+    'claude-academy-claude-code-101',
     'hackathon-1st',
-    'claude-academy-introduction-to-model-context-protocol',
-    'quizbee-champion',
-    'udemy-react-fullstack'
-  ].map(id => allCerts.find(c => c.id === id));
-
-  const bounceImages = bounceCerts.map(c => c.image);
-
-  const transformStyles = [
-    "rotate(7deg) translate(-260px, 0px)",
-    "rotate(-3deg) translate(-130px, -10px)",
-    "rotate(0deg) translate(0px, -18px)",
-    "rotate(4deg) translate(130px, -10px)",
-    "rotate(-7deg) translate(260px, 0px)"
-  ];
+    'claude-academy-claude-code-in-action',
+    'udemy-react-ai-chatbot',
+    'claude-academy-introduction-to-model-context-protocol'
+  ].map(id => allCerts.find(c => c.id === id)).filter(Boolean);
 
   return (
     <section id="certifications" className="py-10">
       {/* Back to Home button on dedicated page */}
       {!isPreview && onNavigate && (
         <div className="mb-6">
-          <button 
-            onClick={() => onNavigate('home')} 
+          <button
+            onClick={() => onNavigate('home')}
             className="btn btn-ghost btn-xs font-mono text-xs gap-1.5 text-base-content/70 hover:text-base-content"
           >
             <ArrowLeft size={13} />
@@ -257,22 +237,12 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
       </div>
 
       <div className="space-y-10">
-        {/* HOME PAGE ONLY: React Bits Centered BounceCards Display (No Dark Container Boxes) */}
+        {/* HOME PAGE ONLY: Landscape Fanned Card Deck with Parting Physics & Live Caption Bar */}
         {isPreview ? (
-          <div className="py-6 flex flex-col items-center justify-center overflow-visible">
-            <BounceCards
-              className="custom-bounceCards"
-              images={bounceImages}
-              containerWidth={800}
-              containerHeight={340}
-              animationDelay={0.2}
-              animationStagger={0.08}
-              easeType="elastic.out(1, 0.5)"
-              transformStyles={transformStyles}
-              enableHover={true}
-              onCardClick={(idx) => setSelectedCertModal(bounceCerts[idx])}
-            />
-          </div>
+          <CertFanDeck
+            certs={featuredCerts}
+            onSelect={(cert) => setSelectedCertModal(cert)}
+          />
         ) : (
           /* DEDICATED PAGE: Clean, Level Framed Certificate Grid */
           categories.map((catGroup, gIdx) => (
@@ -329,7 +299,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
 
         {/* Education Block Below (Only on Dedicated Page) */}
         {!isPreview && (
-          <div id="education" className="bg-base-200/40 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between">
+          <div id="education" className="bg-base-200/40 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between border border-base-300/40">
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-base-300/40">
                 <div className="flex items-center gap-2.5">
@@ -398,7 +368,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
       {selectedCertModal && (
         <dialog className="modal modal-open bg-black/70 backdrop-blur-sm z-50">
           <div className="modal-box max-w-3xl bg-base-100 shadow-2xl p-6 relative rounded-2xl">
-            <button 
+            <button
               onClick={() => setSelectedCertModal(null)}
               className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-base-content/70 hover:text-base-content z-10 bg-base-100/80"
               aria-label="Close modal"
@@ -422,8 +392,8 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
 
               {/* Full Image Preview Container */}
               <div className="rounded-xl overflow-hidden border border-base-300 bg-neutral/5 flex items-center justify-center max-h-[70vh]">
-                <img 
-                  src={selectedCertModal.image} 
+                <img
+                  src={selectedCertModal.image}
                   alt={selectedCertModal.title}
                   className="max-h-[68vh] w-auto object-contain rounded-lg shadow-sm"
                 />
@@ -434,9 +404,9 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
               </p>
 
               <div className="pt-3 border-t border-base-200 flex items-center justify-between">
-                <a 
-                  href={selectedCertModal.image} 
-                  target="_blank" 
+                <a
+                  href={selectedCertModal.image}
+                  target="_blank"
                   rel="noreferrer"
                   className="btn btn-xs btn-outline font-mono text-[11px] gap-1"
                 >
@@ -454,7 +424,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
                     <ExternalLink size={10} />
                   </a>
                 )}
-                <button 
+                <button
                   onClick={() => setSelectedCertModal(null)}
                   className="btn btn-sm btn-ink font-mono text-xs rounded-lg"
                 >
