@@ -213,39 +213,27 @@ html.theme-switching *::after {
   filter: invert(0.91);
 }
 
-/* Moving gradient behind the "How I engineer" panel. Only transforms move, so it stays cheap. */
-.ember {
-  --ember-1: #ff6a3d;
-  --ember-2: #ffb27a;
-  --ember-3: #ff8f6b;
+/* High-contrast dark ink showcase slab behind "How I Engineer with Agents & Skills" */
+.engineering-slab {
+  background-image:
+    radial-gradient(28rem 22rem at 96% 8%, rgb(255 106 61 / 0.09), transparent 70%),
+    radial-gradient(26rem 20rem at 8% 96%, rgb(255 255 255 / 0.04), transparent 72%);
+}
+
+[data-theme="dark"] .engineering-slab {
+  background-color: #0d0f14;
+  border-color: rgb(255 255 255 / 0.11);
+}
+
+.slab-dots {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.36;
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(ellipse 95% 85% at 88% 18%, black 15%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 88% 18%, black 15%, transparent 78%);
 }
-
-[data-theme="dark"] .ember {
-  --ember-1: #e8471c;
-  --ember-2: #b4431a;
-  --ember-3: #7d1f33;
-  opacity: 0.42;
-}
-
-.ember > span {
-  position: absolute;
-  width: 75%;
-  height: 130%;
-  border-radius: 50%;
-  animation: ember-1 13s ease-in-out infinite alternate;
-}
-
-.ember > :nth-child(1) { left: -22%; top: -55%; background: radial-gradient(closest-side, var(--ember-1), transparent); }
-.ember > :nth-child(2) { right: -25%; top: 25%; background: radial-gradient(closest-side, var(--ember-2), transparent); animation: ember-2 17s ease-in-out infinite alternate; }
-.ember > :nth-child(3) { left: 18%; top: 40%; background: radial-gradient(closest-side, var(--ember-3), transparent); animation: ember-3 11s ease-in-out infinite alternate; }
-
-@keyframes ember-1 { to { transform: translate(60%, 35%) scale(1.15); } }
-@keyframes ember-2 { to { transform: translate(-45%, -60%) scale(0.9); } }
-@keyframes ember-3 { to { transform: translate(-40%, -20%) scale(1.25); } }
 
 /* Active page in the sidebar: ink sweeps in from the left and leaves to the right */
 .nav-item { transition: color 200ms 150ms, background-color 200ms; }
@@ -291,6 +279,162 @@ html.theme-switching *::after {
 
 @keyframes page-in {
   from { opacity: 0; transform: translateY(10px); }
+}
+
+/* Hero stat cards: pointer-tracking burnt-orange border & soft surface spotlight */
+.stat-card {
+  --spot-x: -200px;
+  --spot-y: -200px;
+  --spot-o: 0;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    140px circle at var(--spot-x) var(--spot-y),
+    color-mix(in oklab, var(--color-accent) 85%, transparent),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--spot-o);
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    170px circle at var(--spot-x) var(--spot-y),
+    color-mix(in oklab, var(--color-accent) 10%, transparent),
+    transparent 70%
+  );
+  opacity: var(--spot-o);
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+/* GitHub dot matrix: diagonal wave entrance & tactile pegboard hover scaling */
+.gh-dot {
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 180ms cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 180ms ease;
+}
+
+.gh-grid.is-inview .gh-dot {
+  animation: gh-dot-pop 420ms cubic-bezier(0.22, 1.4, 0.36, 1) var(--dot-delay, 0ms) forwards;
+}
+
+.gh-grid.is-inview .gh-dot.is-peak {
+  animation: gh-dot-peak 520ms cubic-bezier(0.22, 1.5, 0.36, 1) var(--dot-delay, 0ms) forwards;
+}
+
+.gh-grid.is-settled .gh-dot {
+  animation: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes gh-dot-pop {
+  0% { opacity: 0; transform: scale(0); }
+  65% { opacity: 1; transform: scale(1.22); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gh-dot-peak {
+  0% { opacity: 0; transform: scale(0); box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 55%, transparent); }
+  60% { opacity: 1; transform: scale(1.38); box-shadow: 0 0 0 5px transparent; }
+  100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 transparent; }
+}
+
+/* Stack mechanical keycaps: staggered typing entrance & zero-shift tactile depression */
+.keycap {
+  box-shadow: 0 3px 0 0 color-mix(in oklab, var(--color-base-content) 14%, var(--color-base-300));
+  transition:
+    transform 110ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    box-shadow 110ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    border-color 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.keycap-grid .keycap {
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+}
+
+.keycap-grid.is-inview .keycap {
+  animation: keycap-drop 360ms cubic-bezier(0.16, 1.25, 0.3, 1) var(--key-delay, 0ms) forwards;
+}
+
+.keycap-grid.is-settled .keycap {
+  animation: none;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.keycap:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 0 color-mix(in oklab, var(--color-accent) 45%, var(--color-base-300));
+}
+
+.keycap:active,
+.keycap.is-struck {
+  transform: translateY(2.5px) !important;
+  box-shadow: 0 0.5px 0 0 color-mix(in oklab, var(--color-accent) 65%, var(--color-base-300)) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+}
+
+.keycap.is-echo {
+  transform: translateY(1px) !important;
+  box-shadow: 0 2px 0 0 color-mix(in oklab, var(--color-accent) 35%, var(--color-base-300)) !important;
+  border-color: color-mix(in oklab, var(--color-accent) 55%, var(--color-base-300)) !important;
+}
+
+@keyframes keycap-drop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+  70% { opacity: 1; transform: translateY(-1.5px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Experience timeline node ignition ring */
+.timeline-node {
+  transition: border-color 280ms ease, color 280ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-node::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.timeline-node.is-lit {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.timeline-node.is-lit::after {
+  animation: node-ignite 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes node-ignite {
+  0% { opacity: 0.75; transform: scale(0.95); }
+  100% { opacity: 0; transform: scale(1.55); }
 }
 
 /* "Available" dot */
@@ -346,8 +490,11 @@ html.theme-switching *::after {
   .reveal { opacity: 1; transform: none; transition: none; }
   .page-enter { animation: none; }
   .nav-item, .nav-ink, .nav-roll > span { transition: none; }
-  .nav-icon > *, .status-dot::after, .ember > span { animation: none; }
+  .nav-icon > *, .status-dot::after { animation: none; }
   .clawd-eyes, .clawd-legs-a, .clawd-legs-b, .codex-cursor, .gemini-glint { animation: none; }
+  .gh-dot, .gh-grid.is-inview .gh-dot, .gh-grid.is-inview .gh-dot.is-peak { opacity: 1; transform: none; animation: none; transition: none; }
+  .keycap-grid .keycap, .keycap-grid.is-inview .keycap { opacity: 1; transform: none; animation: none; }
+  .timeline-node.is-lit::after { animation: none; }
   .row-bar { transition: none; }
   .modal-open > .modal-box { animation: none; }
 }

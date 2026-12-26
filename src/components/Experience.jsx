@@ -1,6 +1,13 @@
+import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import Reveal from './Reveal';
 
 export default function Experience({ isPreview = false, onNavigate }) {
+  const timelineRef = useRef(null);
+  const beamRef = useRef(null);
+  const sparkRef = useRef(null);
+  const nodeRefs = useRef([]);
+
   const experiences = [
     {
       id: 'kmc-solutions',
@@ -74,13 +81,70 @@ export default function Experience({ isPreview = false, onNavigate }) {
     }
   ];
 
+  // Scroll-drawn burnt-orange timeline spine + node ignition on dedicated Experience page
+  useEffect(() => {
+    if (isPreview) return undefined;
+    const timeline = timelineRef.current;
+    const beam = beamRef.current;
+    const spark = sparkRef.current;
+    if (!timeline || !beam) return undefined;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      beam.style.transform = 'scaleY(1)';
+      if (spark) spark.style.opacity = '0';
+      nodeRefs.current.forEach((node) => node?.classList.add('is-lit'));
+      return undefined;
+    }
+
+    let raf = 0;
+
+    const updateSpine = () => {
+      raf = 0;
+      const rect = timeline.getBoundingClientRect();
+      const total = Math.max(1, rect.height);
+      const focalY = window.innerHeight * 0.62;
+      const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+      const raw = nearBottom ? total : focalY - rect.top;
+      const clamped = Math.max(18, Math.min(total, raw));
+      const progress = clamped / total;
+
+      beam.style.transform = `scaleY(${progress.toFixed(4)})`;
+      if (spark) {
+        spark.style.transform = `translate(-50%, ${(clamped - 4).toFixed(1)}px)`;
+        spark.style.opacity = progress > 0.02 && progress < 0.995 ? '1' : '0';
+      }
+
+      const beamClientY = rect.top + clamped;
+      nodeRefs.current.forEach((node, idx) => {
+        if (!node) return;
+        const nRect = node.getBoundingClientRect();
+        const reached = idx === 0 || beamClientY >= nRect.top + nRect.height * 0.45;
+        node.classList.toggle('is-lit', reached);
+      });
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(updateSpine);
+    };
+
+    updateSpine();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [isPreview]);
+
   return (
     <section id="experience" className="py-10">
       {/* Back to Home button on dedicated page */}
       {!isPreview && onNavigate && (
         <div className="mb-6">
-          <button 
-            onClick={() => onNavigate('home')} 
+          <button
+            onClick={() => onNavigate('home')}
             className="btn btn-ghost btn-xs font-mono text-xs gap-1.5 text-base-content/70 hover:text-base-content"
           >
             <ArrowLeft size={13} />
@@ -107,11 +171,12 @@ export default function Experience({ isPreview = false, onNavigate }) {
       {isPreview ? (
         <div className="divide-y divide-base-300/40 border-t border-b border-base-300/40">
           {experiences.map((exp) => (
-            <div 
+            <div
               key={exp.id}
               onClick={() => onNavigate && onNavigate('experience')}
-              className="py-4 font-mono flex items-center justify-between gap-4 group cursor-pointer hover:bg-base-200/30 px-2 rounded-lg transition-colors"
+              className="relative overflow-hidden py-4 font-mono flex items-center justify-between gap-4 group cursor-pointer hover:bg-base-200/30 px-3 rounded-lg transition-colors"
             >
+              <span className="row-bar" aria-hidden="true" />
               <span className="text-xs text-base-content/70 group-hover:text-accent transition-colors w-28 sm:w-32 shrink-0 whitespace-nowrap">
                 {exp.year}
               </span>
@@ -128,62 +193,82 @@ export default function Experience({ isPreview = false, onNavigate }) {
           ))}
         </div>
       ) : (
-        /* DEDICATED EXPERIENCE PAGE: Perfectly Centered Vertical Timeline Layout */
-        <div className="border-l-2 border-base-300 space-y-12 py-2 ml-5 sm:ml-6">
-          {experiences.map((exp) => (
-            <div key={exp.id} className="relative pl-7 sm:pl-9 group">
-              {/* 36px Circular Logo Node Centered 100% Exactly Over the 2px Vertical Timeline Line */}
-              <div className={`${exp.duration === 'CURRENT' ? 'border-accent text-accent' : 'border-base-300 text-base-content/80'} absolute -left-[19px] top-0 w-9 h-9 rounded-full border-2 bg-base-100 flex items-center justify-center font-mono text-[11px] font-bold shadow-xs group-hover:border-accent transition-colors z-10`}>
-                {exp.initials}
-              </div>
+        /* DEDICATED EXPERIENCE PAGE: Scroll-Drawn Vertical Timeline with Igniting Nodes */
+        <div ref={timelineRef} className="relative space-y-12 py-2 ml-5 sm:ml-6">
+          {/* Static track + scroll-drawn orange accent beam + glowing tip */}
+          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-base-300/70" aria-hidden="true" />
+          <div
+            ref={beamRef}
+            className="absolute left-0 top-0 bottom-0 w-[2px] bg-accent origin-top"
+            style={{ transform: 'scaleY(0)' }}
+            aria-hidden="true"
+          />
+          <div
+            ref={sparkRef}
+            className="absolute left-[1px] top-0 w-2 h-2 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)] pointer-events-none z-10"
+            style={{ opacity: 0 }}
+            aria-hidden="true"
+          />
 
-              {/* Company & Role Details Header */}
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-base font-bold text-base-content tracking-tight font-sans">
-                    {exp.company}
-                  </h3>
-                  <span className="font-mono text-[11px] text-base-content/70 uppercase">
-                    {exp.location}
-                  </span>
+          {experiences.map((exp, idx) => (
+            <Reveal key={exp.id} delay={idx * 60}>
+              <div className="relative pl-7 sm:pl-9 group">
+                {/* 36px Circular Logo Node Centered Over the 2px Vertical Spine */}
+                <div
+                  ref={(el) => { nodeRefs.current[idx] = el; }}
+                  className={`timeline-node ${exp.duration === 'CURRENT' ? 'is-lit' : 'border-base-300 text-base-content/80'} absolute -left-[17px] top-0 w-9 h-9 rounded-full border-2 bg-base-100 flex items-center justify-center font-mono text-[11px] font-bold shadow-xs group-hover:border-accent z-10`}
+                >
+                  {exp.initials}
                 </div>
 
-                <p className="text-xs font-mono text-base-content/70">
-                  {exp.employmentType}
-                </p>
+                {/* Company & Role Details Header */}
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-base font-bold text-base-content tracking-tight font-sans">
+                      {exp.company}
+                    </h3>
+                    <span className="font-mono text-[11px] text-base-content/70 uppercase">
+                      {exp.location}
+                    </span>
+                  </div>
 
-                {/* Role Title & Date Duration */}
-                <div className="pt-2">
-                  <h4 className="text-sm font-semibold text-base-content/90 font-sans">
-                    {exp.role}
-                  </h4>
-                  <p className="text-[10px] font-mono text-base-content/70 uppercase tracking-wider mt-0.5">
-                    {exp.dateRange} • {exp.duration}
+                  <p className="text-xs font-mono text-base-content/70">
+                    {exp.employmentType}
                   </p>
+
+                  {/* Role Title & Date Duration */}
+                  <div className="pt-2">
+                    <h4 className="text-sm font-semibold text-base-content/90 font-sans">
+                      {exp.role}
+                    </h4>
+                    <p className="text-[10px] font-mono text-base-content/70 uppercase tracking-wider mt-0.5">
+                      {exp.dateRange} • {exp.duration}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Description Paragraphs / Bullet Highlights */}
+                <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-base-content/80 font-sans">
+                  {exp.description.map((paragraph, pIdx) => (
+                    <p key={pIdx}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+                {/* Tech Skills Pills Cloud */}
+                <div className="flex flex-wrap gap-2 pt-4">
+                  {exp.skills.map((skill, sIdx) => (
+                    <span
+                      key={sIdx}
+                      className="px-3 py-1 rounded-lg border border-base-300/70 bg-base-100/80 font-mono text-[11px] text-base-content/80 shadow-xs hover:border-accent transition-all"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </div>
-
-              {/* Description Paragraphs / Bullet Highlights */}
-              <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-base-content/80 font-sans">
-                {exp.description.map((paragraph, pIdx) => (
-                  <p key={pIdx}>
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-
-              {/* Tech Skills Pills Cloud */}
-              <div className="flex flex-wrap gap-2 pt-4">
-                {exp.skills.map((skill, sIdx) => (
-                  <span
-                    key={sIdx}
-                    className="px-3 py-1 rounded-lg border border-base-300/70 bg-base-100/80 font-mono text-[11px] text-base-content/80 shadow-xs hover:border-accent transition-all"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       )}

@@ -1,6 +1,13 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 
 export default function Stack({ isPreview = false, onNavigate }) {
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef(null);
+  const gridRef = useRef(null);
+  const keyRefs = useRef({});
+  const timersRef = useRef([]);
+
   const previewPills = [
     'TypeScript',
     'React 19',
@@ -113,8 +120,63 @@ export default function Stack({ isPreview = false, onNavigate }) {
     }
   ];
 
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Release entrance animation once the typing cascade finishes so physical hover/press transforms feel snappy
+  useEffect(() => {
+    if (!inView) return undefined;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const delay = still ? 0 : 960;
+    const timer = setTimeout(() => {
+      gridRef.current?.classList.add('is-settled');
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [inView, isPreview]);
+
+  useEffect(() => () => {
+    timersRef.current.forEach((id) => clearTimeout(id));
+  }, []);
+
+  // Tactile mechanical keypress + adjacent key echo ripple
+  const strikeKey = (groupId, idx) => {
+    const self = keyRefs.current[`${groupId}-${idx}`];
+    if (self) {
+      self.classList.remove('is-struck');
+      void self.offsetWidth;
+      self.classList.add('is-struck');
+      timersRef.current.push(setTimeout(() => self.classList.remove('is-struck'), 190));
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    [idx - 1, idx + 1].forEach((neighborIdx) => {
+      const neighbor = keyRefs.current[`${groupId}-${neighborIdx}`];
+      if (!neighbor) return;
+      timersRef.current.push(
+        setTimeout(() => {
+          neighbor.classList.add('is-echo');
+          timersRef.current.push(setTimeout(() => neighbor.classList.remove('is-echo'), 170));
+        }, 45)
+      );
+    });
+  };
+
   return (
-    <section id="stack" className="py-10">
+    <section ref={sectionRef} id="stack" className="py-10">
       {/* Back to Home button on dedicated page */}
       {!isPreview && onNavigate && (
         <div className="mb-6">
@@ -142,42 +204,52 @@ export default function Stack({ isPreview = false, onNavigate }) {
         </p>
       </div>
 
-      {/* HOME PAGE PREVIEW: Keycap / KBD Badge UI Cloud */}
+      {/* HOME PAGE PREVIEW: Tactile Mechanical Keycap Cloud */}
       {isPreview ? (
-        <div className="flex flex-wrap gap-2 pt-2">
+        <div ref={gridRef} className={`keycap-grid flex flex-wrap gap-2.5 pt-2 ${inView ? 'is-inview' : ''}`}>
           {previewPills.map((tech, idx) => (
-            <kbd
-              key={idx}
-              className="kbd font-mono text-xs px-3 py-1.5 bg-base-100/90 border border-base-300/80 border-b-2 border-b-base-300/90 rounded-lg shadow-2xs hover:border-accent hover:text-accent hover:scale-105 transition-all cursor-default text-base-content/85"
+            <button
+              type="button"
+              key={tech}
+              ref={(el) => { keyRefs.current[`preview-${idx}`] = el; }}
+              onClick={() => strikeKey('preview', idx)}
+              style={{ '--key-delay': `${idx * 30}ms` }}
+              className="keycap kbd font-mono text-xs px-3 py-1.5 bg-base-100/95 border border-base-300/80 rounded-lg hover:border-accent hover:text-accent cursor-pointer select-none text-base-content/85"
             >
               {tech}
-            </kbd>
+            </button>
           ))}
           {onNavigate && (
             <button
+              type="button"
               onClick={() => onNavigate('stack')}
-              className="kbd font-mono text-xs px-3 py-1.5 bg-transparent border border-dashed border-base-300 rounded-lg text-base-content/75 hover:text-accent hover:border-accent transition-all cursor-pointer"
+              style={{ '--key-delay': `${previewPills.length * 30}ms` }}
+              className="keycap kbd font-mono text-xs px-3 py-1.5 bg-transparent border border-dashed border-base-300 rounded-lg text-base-content/75 hover:text-accent hover:border-accent cursor-pointer"
             >
               + full stack ({fullStackCategories.reduce((sum, g) => sum + g.skills.length, 0)} tools)
             </button>
           )}
         </div>
       ) : (
-        /* DEDICATED STACK PAGE: Categorized Keycap / KBD Badge Groups */
-        <div className="space-y-8 pt-2">
-          {fullStackCategories.map((catGroup, idx) => (
-            <div key={idx} className="space-y-3">
+        /* DEDICATED STACK PAGE: Categorized Mechanical Keycap Groups */
+        <div ref={gridRef} className={`keycap-grid space-y-8 pt-2 ${inView ? 'is-inview' : ''}`}>
+          {fullStackCategories.map((catGroup, gIdx) => (
+            <div key={catGroup.category} className="space-y-3">
               <h3 className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest">
                 {catGroup.category}
               </h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {catGroup.skills.map((skill, sIdx) => (
-                  <kbd
-                    key={sIdx}
-                    className="kbd font-mono text-xs px-3 py-1.5 bg-base-100/90 border border-base-300/80 border-b-2 border-b-base-300/90 rounded-lg shadow-2xs hover:border-accent hover:text-accent hover:scale-105 transition-all cursor-default text-base-content/85"
+                  <button
+                    type="button"
+                    key={skill}
+                    ref={(el) => { keyRefs.current[`cat${gIdx}-${sIdx}`] = el; }}
+                    onClick={() => strikeKey(`cat${gIdx}`, sIdx)}
+                    style={{ '--key-delay': `${Math.min(gIdx * 5 + sIdx, 24) * 22}ms` }}
+                    className="keycap kbd font-mono text-xs px-3 py-1.5 bg-base-100/95 border border-base-300/80 rounded-lg hover:border-accent hover:text-accent cursor-pointer select-none text-base-content/85"
                   >
                     {skill}
-                  </kbd>
+                  </button>
                 ))}
               </div>
             </div>

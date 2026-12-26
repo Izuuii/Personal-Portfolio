@@ -430,14 +430,19 @@ export default function Projects({ isPreview = false, onNavigate }) {
         ))}
       </div>
 
-      {/* Monochrome Halftone Tech Engine Feature Banner (Positioned Below Projects List) */}
-      <div className="mt-8 mb-6 rounded-2xl overflow-hidden bg-base-200/40 border border-base-300/40 p-4 sm:p-6 relative group">
-        {/* Slow gradient: three warm lights drifting past each other */}
-        <div className="ember" aria-hidden="true"><span /><span /><span /></div>
-        <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
+      {/* High-Contrast Dark Ink Engineering Showcase Slab */}
+      <div className="engineering-slab mt-8 mb-6 rounded-2xl overflow-hidden bg-neutral text-neutral-content border border-white/10 shadow-xl p-5 sm:p-7 relative group">
+        {/* Subtle halftone dot texture & restrained architectural corner ticks */}
+        <div className="slab-dots" aria-hidden="true" />
+        <span className="pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-white/20 rounded-tl-xs" aria-hidden="true" />
+        <span className="pointer-events-none absolute top-3 right-3 w-3 h-3 border-t border-r border-white/20 rounded-tr-xs" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b border-l border-white/20 rounded-bl-xs" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/20 rounded-br-xs" aria-hidden="true" />
+
+        <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 relative z-10">
           {/* DaisyUI 5 hover-3d Component Wrapping the Monochrome Technical Diagram */}
-          <div className="hover-3d w-full md:w-1/2 shrink-0">
-            <figure className="rounded-xl overflow-hidden border border-base-300 bg-base-100 shadow-md">
+          <div className="hover-3d w-full md:w-[46%] shrink-0">
+            <figure className="rounded-xl overflow-hidden border border-white/15 bg-base-100 shadow-2xl">
               <EngineIllustration alt="Two hands assembling a machine from blocks labelled Agent, Engine, Core, Tools, APIs, Services, Data Flow and Connectors" />
             </figure>
             <div></div>
@@ -451,22 +456,22 @@ export default function Projects({ isPreview = false, onNavigate }) {
           </div>
 
           {/* Architecture & Engineering Process Banner Description */}
-          <div className="space-y-3 font-sans">
-            <span className="badge badge-neutral font-mono text-[10px] uppercase tracking-wider">
-              Agentic Engineering & Craft
+          <div className="space-y-3.5 font-sans">
+            <span className="badge badge-outline border-white/25 text-white/90 font-mono text-[10px] uppercase tracking-widest">
+              Agentic Engineering &amp; Craft
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-base-content">
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
               How I Engineer with Agents &amp; Skills
             </h3>
-            <p className="text-sm text-base-content/80 leading-relaxed font-sans">
-              I use AI coding agents every day, with rules around them. I write <span className="font-semibold text-base-content">modular agent skills</span> (<code className="text-accent font-mono text-xs bg-base-100/90 px-1.5 py-0.5 rounded">.agents/skills</code>) and connect tools through <span className="font-semibold text-base-content">MCP</span>, so agents like <span className="font-semibold text-base-content">Claude, Cursor, and Antigravity</span> follow each project's patterns. Tests, automated checks, and human review decide what gets merged.
+            <p className="text-sm text-neutral-content/80 leading-relaxed font-sans">
+              I use AI coding agents every day, with rules around them. I write <span className="font-semibold text-white">modular agent skills</span> (<code className="text-[#ff6a3d] font-mono text-xs bg-white/10 border border-white/10 px-1.5 py-0.5 rounded">.agents/skills</code>) and connect tools through <span className="font-semibold text-white">MCP</span>, so agents like <span className="font-semibold text-white">Claude, Cursor, and Antigravity</span> follow each project's patterns. Tests, automated checks, and human review decide what gets merged.
             </p>
-            <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px] text-base-content/75">
-              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">MODULAR AGENT SKILLS</span>
-              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">AGENTIC WORKFLOWS</span>
-              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">MCP TOOL CALLING</span>
-              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">STATE CACHING</span>
-              <span className="bg-base-100/90 px-2 py-0.5 rounded border border-base-300/60 font-semibold">REST &amp; WEBSOCKET APIS</span>
+            <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px] text-white/85">
+              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">MODULAR AGENT SKILLS</span>
+              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">AGENTIC WORKFLOWS</span>
+              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">MCP TOOL CALLING</span>
+              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">STATE CACHING</span>
+              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">REST &amp; WEBSOCKET APIS</span>
             </div>
           </div>
         </div>
