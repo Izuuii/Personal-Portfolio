@@ -1,8 +1,14 @@
-import React from 'react';
+import { useEffect } from 'react';
 import { X, Layers, Calendar, UserCheck, CheckCircle, ExternalLink, Code2, Lock } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 export default function ProjectModal({ project, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   if (!project) return null;
 
   return (
@@ -11,7 +17,7 @@ export default function ProjectModal({ project, onClose }) {
         {/* Close Button */}
         <button 
           onClick={onClose} 
-          className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-base-content/60 hover:text-base-content"
+          className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-base-content/70 hover:text-base-content"
           aria-label="Close modal"
         >
           <X size={18} />
@@ -27,7 +33,7 @@ export default function ProjectModal({ project, onClose }) {
               {project.role}
             </span>
             {project.isPrivate && (
-              <span className="badge badge-ghost font-mono text-[10px] uppercase tracking-wider flex items-center gap-1 text-base-content/60">
+              <span className="badge badge-ghost font-mono text-[10px] uppercase tracking-wider flex items-center gap-1 text-base-content/70">
                 <Lock size={10} />
                 Private
               </span>
@@ -36,7 +42,7 @@ export default function ProjectModal({ project, onClose }) {
           <h3 className="text-xl font-bold tracking-tight text-base-content">
             {project.title}
           </h3>
-          <p className="text-xs font-mono text-base-content/60 flex items-center gap-2">
+          <p className="text-xs font-mono text-base-content/70 flex items-center gap-2">
             <Calendar size={12} />
             {project.date}
           </p>
@@ -48,7 +54,7 @@ export default function ProjectModal({ project, onClose }) {
         {/* Project Description & Key Achievements */}
         <div className="space-y-4 text-sm text-base-content/80">
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-wider text-base-content/60 mb-1 flex items-center gap-1.5">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-base-content/70 mb-1 flex items-center gap-1.5">
               <Code2 size={13} />
               Project Overview
             </h4>
@@ -58,14 +64,14 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-wider text-base-content/60 mb-2 flex items-center gap-1.5">
-              <CheckCircle size={13} className="text-emerald-500" />
+            <h4 className="font-mono text-xs uppercase tracking-wider text-base-content/70 mb-2 flex items-center gap-1.5">
+              <CheckCircle size={13} className="text-accent" />
               Key Deliverables & Responsibilities
             </h4>
             <ul className="space-y-2 text-xs">
               {project.highlights.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2 bg-base-200/40 p-2.5 rounded-lg border border-base-200">
-                  <span className="font-mono text-[10px] text-base-content/40 mt-0.5">0{idx + 1}.</span>
+                  <span className="font-mono text-[10px] text-accent mt-0.5">0{idx + 1}.</span>
                   <span className="leading-normal">{item}</span>
                 </li>
               ))}
@@ -75,7 +81,7 @@ export default function ProjectModal({ project, onClose }) {
           {/* Live Links List */}
           {project.links?.length > 0 && (
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-wider text-base-content/60 mb-2 flex items-center gap-1.5">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-base-content/70 mb-2 flex items-center gap-1.5">
                 <ExternalLink size={13} />
                 Live Sites
               </h4>
@@ -98,7 +104,7 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Tech Stack List */}
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-wider text-base-content/60 mb-2 flex items-center gap-1.5">
+            <h4 className="font-mono text-xs uppercase tracking-wider text-base-content/70 mb-2 flex items-center gap-1.5">
               <Layers size={13} />
               Technologies Used
             </h4>
@@ -114,9 +120,9 @@ export default function ProjectModal({ project, onClose }) {
 
         {/* Modal Action Footer */}
         <div className="modal-action mt-6 pt-4 border-t border-base-200 flex items-center justify-between">
-          <div className="text-[11px] font-mono text-base-content/50">
+          <div className="text-[11px] font-mono text-base-content/70">
             {project.isPrivate && !project.githubUrl ? (
-              <span className="flex items-center gap-1.5 text-base-content/60">
+              <span className="flex items-center gap-1.5 text-base-content/70">
                 <Lock size={12} />
                 Client / Proprietary Codebase
               </span>

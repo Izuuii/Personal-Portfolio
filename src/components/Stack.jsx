@@ -43,7 +43,6 @@ export default function Stack({ isPreview = false, onNavigate }) {
         'Next.js 15 (App Router)',
         'React.js 19',
         'React Native',
-        'Angular',
         'Three.js / OGL (WebGL)',
         'Tailwind CSS v4',
         'DaisyUI',
@@ -149,14 +148,14 @@ export default function Stack({ isPreview = false, onNavigate }) {
 
       {/* Section Label Header */}
       <div className="mb-8">
-        <div className="text-[11px] font-mono text-base-content/50 uppercase tracking-widest flex items-center gap-2">
-          <span>03 — stack</span>
-          <span className="h-px w-6 bg-base-300 inline-block" />
+        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
+          <span><span className="text-accent">03</span> — stack</span>
+          <span className="h-0.5 w-6 bg-accent inline-block" />
         </div>
         <h2 className="text-3xl font-bold tracking-tight text-base-content lowercase font-sans mt-1">
           {isPreview ? 'Stack' : 'tech stack'}
         </h2>
-        <p className="text-xs font-mono text-base-content/60 mt-2 max-w-2xl leading-relaxed">
+        <p className="text-xs font-mono text-base-content/70 mt-2 max-w-2xl leading-relaxed">
           The tools, frameworks, and platforms I reach for — across the front end, back end, cloud, IoT, and AI integrations.
         </p>
       </div>
@@ -167,7 +166,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
           {previewPills.map((tech, idx) => (
             <kbd
               key={idx}
-              className="kbd font-mono text-xs px-3 py-1.5 bg-base-100/90 border border-base-300/80 border-b-2 border-b-base-300/90 rounded-lg shadow-2xs hover:border-neutral hover:scale-105 transition-all cursor-default text-base-content/85"
+              className="kbd font-mono text-xs px-3 py-1.5 bg-base-100/90 border border-base-300/80 border-b-2 border-b-base-300/90 rounded-lg shadow-2xs hover:border-accent hover:text-accent hover:scale-105 transition-all cursor-default text-base-content/85"
             >
               {tech}
             </kbd>
@@ -175,7 +174,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
           {onNavigate && (
             <button
               onClick={() => onNavigate('stack')}
-              className="kbd font-mono text-xs px-3 py-1.5 bg-transparent border border-dashed border-base-300 rounded-lg text-base-content/60 hover:text-base-content hover:border-base-content transition-all cursor-pointer"
+              className="kbd font-mono text-xs px-3 py-1.5 bg-transparent border border-dashed border-base-300 rounded-lg text-base-content/70 hover:text-base-content hover:border-base-content transition-all cursor-pointer"
             >
               + more
             </button>
@@ -186,14 +185,14 @@ export default function Stack({ isPreview = false, onNavigate }) {
         <div className="space-y-8 pt-2">
           {fullStackCategories.map((catGroup, idx) => (
             <div key={idx} className="space-y-3">
-              <h3 className="text-[11px] font-mono text-base-content/50 uppercase tracking-widest">
+              <h3 className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest">
                 {catGroup.category}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {catGroup.skills.map((skill, sIdx) => (
                   <kbd
                     key={sIdx}
-                    className="kbd font-mono text-xs px-3 py-1.5 bg-base-100/90 border border-base-300/80 border-b-2 border-b-base-300/90 rounded-lg shadow-2xs hover:border-neutral hover:scale-105 transition-all cursor-default text-base-content/85"
+                    className="kbd font-mono text-xs px-3 py-1.5 bg-base-100/90 border border-base-300/80 border-b-2 border-b-base-300/90 rounded-lg shadow-2xs hover:border-accent hover:text-accent hover:scale-105 transition-all cursor-default text-base-content/85"
                   >
                     {skill}
                   </kbd>

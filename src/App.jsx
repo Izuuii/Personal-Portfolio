@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import Backdrop from './components/Backdrop';
 import Sidebar from './components/Sidebar';
 import HeroHeader from './components/HeroHeader';
 import Projects from './components/Projects';
@@ -7,22 +7,20 @@ import Stack from './components/Stack';
 import GithubContributions from './components/GithubContributions';
 import CertificationsEducation from './components/CertificationsEducation';
 import Footer from './components/Footer';
+import { usePage } from './usePage';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState('home');
-
-  const handlePageChange = (pageId) => {
-    setCurrentPage(pageId);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const [currentPage, handlePageChange] = usePage();
 
   return (
     <div className="min-h-screen bg-base-100 text-base-content antialiased overflow-x-hidden">
+      <Backdrop />
+
       {/* Sidebar Navigation */}
       <Sidebar currentPage={currentPage} setCurrentPage={handlePageChange} />
 
       {/* Main Content Area */}
-      <div className="lg:pl-60 min-h-screen w-full flex justify-center overflow-x-hidden">
+      <div className="relative lg:pl-60 min-h-screen w-full flex justify-center overflow-x-hidden">
         <main className="w-full max-w-4xl lg:max-w-5xl px-4 sm:px-6 lg:px-10 pt-16 lg:pt-8 transition-all duration-300 overflow-x-hidden">
 
           {/* HOME PAGE VIEW */}
@@ -53,7 +51,7 @@ export default function App() {
           )}
 
           {/* DEDICATED CERTIFICATIONS & EDUCATION PAGE */}
-          {(currentPage === 'certifications' || currentPage === 'education') && (
+          {currentPage === 'certifications' && (
             <CertificationsEducation isPreview={false} onNavigate={handlePageChange} />
           )}
 

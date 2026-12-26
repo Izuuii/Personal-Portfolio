@@ -31,6 +31,44 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
 
   const categories = [
     {
+      name: 'CLAUDE ACADEMY',
+      certs: [
+        {
+          id: 'claude-academy-claude-code-in-action',
+          title: 'Claude Code in Action',
+          issuer: 'CLAUDE ACADEMY',
+          date: 'November 25, 2026',
+          badge: 'Claude Academy',
+          rotation: '-rotate-1',
+          image: '/Certs/claude-academy-claude-code-in-action.png',
+          verifyUrl: 'https://academy.claude.com/verify/111db99656bb70a0f1d062cee0dd7408',
+          description: 'Completed the Claude Code in Action course from Claude Academy.'
+        },
+        {
+          id: 'claude-academy-introduction-to-model-context-protocol',
+          title: 'Introduction to Model Context Protocol',
+          issuer: 'CLAUDE ACADEMY',
+          date: 'November 25, 2026',
+          badge: 'Claude Academy',
+          rotation: 'rotate-1',
+          image: '/Certs/claude-academy-introduction-to-model-context-protocol.png',
+          verifyUrl: 'https://academy.claude.com/verify/84065d2d1f7c4afdba8d5ccd5570ac4e',
+          description: 'Completed the Introduction to Model Context Protocol (MCP) course from Claude Academy.'
+        },
+        {
+          id: 'claude-academy-claude-code-101',
+          title: 'Claude Code 101',
+          issuer: 'CLAUDE ACADEMY',
+          date: 'November 25, 2026',
+          badge: 'Claude Academy',
+          rotation: '-rotate-2',
+          image: '/Certs/claude-academy-claude-code-101.png',
+          verifyUrl: 'https://academy.claude.com/verify/9a7d2cab4bcfb54b68104ad575591308',
+          description: 'Completed the Claude Code 101 course from Claude Academy.'
+        }
+      ]
+    },
+    {
       name: 'COMPETITIONS & HONORS',
       certs: [
         {
@@ -172,12 +210,12 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
 
   // Top 5 certificates for BounceCards display on Home page
   const bounceCerts = [
-    allCerts[0], // 1st Place Hackathon
-    allCerts[1], // IT Quiz Bee Champion
-    allCerts[2], // Full Stack Web Engineer
-    allCerts[4], // Game Dev Workshop
-    allCerts[7]  // Udemy Full Stack
-  ];
+    'hackathon-1st',
+    'quizbee-champion',
+    'cert-dan-denver',
+    'gamedev-workshop',
+    'udemy-react-fullstack'
+  ].map(id => allCerts.find(c => c.id === id));
 
   const bounceImages = bounceCerts.map(c => c.image);
 
@@ -206,14 +244,14 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
 
       {/* Section Label Header */}
       <div className="mb-8">
-        <div className="text-[11px] font-mono text-base-content/50 uppercase tracking-widest flex items-center gap-2">
-          <span>04 — certifications</span>
-          <span className="h-px w-6 bg-base-300 inline-block" />
+        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
+          <span><span className="text-accent">05</span> — certifications</span>
+          <span className="h-0.5 w-6 bg-accent inline-block" />
         </div>
         <h2 className="text-2xl font-bold tracking-tight text-base-content uppercase font-sans mt-1">
           {isPreview ? 'Certifications & Credentials' : 'All Verified Certifications'}
         </h2>
-        <p className="text-xs font-mono text-base-content/60 mt-1">
+        <p className="text-xs font-mono text-base-content/70 mt-1">
           Credentials across full-stack engineering, AI, IoT, and UI/UX — each verifiable at its source.
         </p>
       </div>
@@ -239,7 +277,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           /* DEDICATED PAGE: Full Categorized Certificate Image Grid */
           categories.map((catGroup, gIdx) => (
             <div key={gIdx} className="space-y-4">
-              <h3 className="text-[10px] font-mono text-base-content/40 uppercase tracking-widest px-1">
+              <h3 className="text-[10px] font-mono text-base-content/70 uppercase tracking-widest px-1">
                 {catGroup.name}
               </h3>
 
@@ -288,7 +326,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
                     </h3>
                   </div>
                 </div>
-                <span className="font-mono text-xs text-base-content/60 flex items-center gap-1">
+                <span className="font-mono text-xs text-base-content/70 flex items-center gap-1">
                   <Calendar size={12} />
                   {education.years}
                 </span>
@@ -304,13 +342,13 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
               </div>
 
               <div className="mt-4 pt-3 border-t border-base-300/40">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-base-content/50 mb-2">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-base-content/70 mb-2">
                   Core Competencies & Specializations
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-base-content/80">
                   {education.courses.map((course, idx) => (
                     <li key={idx} className="flex items-center gap-1.5 bg-base-100/60 p-2 rounded-md font-sans">
-                      <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
+                      <CheckCircle2 size={12} className="text-accent shrink-0" />
                       <span className="text-[11px]">{course}</span>
                     </li>
                   ))}
@@ -319,7 +357,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
             </div>
 
             <div className="mt-5 pt-3 border-t border-base-300/40 flex items-center justify-between text-xs font-mono">
-              <span className="text-base-content/60">Degree Status</span>
+              <span className="text-base-content/70">Degree Status</span>
               <span className="badge badge-ghost badge-sm font-mono text-[10px]">Graduated 2025</span>
             </div>
           </div>
@@ -345,7 +383,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           <div className="modal-box max-w-3xl bg-base-100 shadow-2xl p-6 relative rounded-2xl">
             <button 
               onClick={() => setSelectedCertModal(null)}
-              className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-base-content/60 hover:text-base-content z-10 bg-base-100/80"
+              className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-base-content/70 hover:text-base-content z-10 bg-base-100/80"
               aria-label="Close modal"
             >
               <X size={18} />
@@ -360,7 +398,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
                 <h3 className="text-xl font-bold tracking-tight text-base-content">
                   {selectedCertModal.title}
                 </h3>
-                <p className="text-xs font-mono text-base-content/60">
+                <p className="text-xs font-mono text-base-content/70">
                   Issued by {selectedCertModal.issuer} • {selectedCertModal.date}
                 </p>
               </div>
@@ -388,6 +426,17 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
                   Open Original Image
                   <ExternalLink size={10} />
                 </a>
+                {selectedCertModal.verifyUrl && (
+                  <a
+                    href={selectedCertModal.verifyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-xs btn-outline font-mono text-[11px] gap-1 ml-2 mr-auto"
+                  >
+                    Verify
+                    <ExternalLink size={10} />
+                  </a>
+                )}
                 <button 
                   onClick={() => setSelectedCertModal(null)}
                   className="btn btn-sm btn-neutral font-mono text-xs"

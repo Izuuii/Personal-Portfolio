@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import ProjectModal from './ProjectModal';
+import EngineIllustration from './EngineIllustration';
+import Reveal from './Reveal';
 
 export default function Projects({ isPreview = false, onNavigate }) {
   const [selectedFilter, setSelectedFilter] = useState('All');
@@ -333,9 +335,9 @@ export default function Projects({ isPreview = false, onNavigate }) {
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <div className="text-[11px] font-mono text-base-content/50 uppercase tracking-widest flex items-center gap-2">
-            <span>01 — projects & engineering craft</span>
-            <span className="h-px w-6 bg-base-300 inline-block" />
+          <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
+            <span><span className="text-accent">01</span> — projects & engineering craft</span>
+            <span className="h-0.5 w-6 bg-accent inline-block" />
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-base-content uppercase font-sans mt-1">
             {isPreview ? 'Featured Projects' : 'All Projects & Works'}
@@ -362,25 +364,24 @@ export default function Projects({ isPreview = false, onNavigate }) {
       {/* Projects List View (Replacing Card View) */}
       <div className="divide-y divide-base-300/40">
         {displayedProjects.map((project) => (
+          <Reveal key={project.id}>
           <div
-            key={project.id}
             onClick={() => setActiveModalProject(project)}
             className="relative group py-5 px-3 sm:px-4 rounded-xl hover:bg-base-200/40 transition-all duration-200 cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden"
           >
-            {/* Subtle halftone dot matrix accent on hover */}
-            <div className="absolute inset-0 bg-halftone-grid opacity-0 group-hover:opacity-25 transition-opacity pointer-events-none rounded-xl mask-radial-fade" />
+            <span className="row-bar" aria-hidden="true" />
 
             {/* Left Details Column */}
             <div className="space-y-2 flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-bold text-base-content tracking-tight group-hover:text-neutral transition-colors">
+                <h3 className="text-base font-bold text-base-content tracking-tight">
                   {project.title}
                 </h3>
                 <span className="badge badge-neutral font-mono text-[9px] uppercase tracking-wider">
                   {project.category}
                 </span>
                 {project.featured && (
-                  <span className="badge badge-ghost font-mono text-[9px] uppercase tracking-wider text-base-content/60">
+                  <span className="badge badge-ghost font-mono text-[9px] uppercase tracking-wider text-base-content/70">
                     Featured
                   </span>
                 )}
@@ -409,7 +410,7 @@ export default function Projects({ isPreview = false, onNavigate }) {
                 <div className="text-[11px] font-semibold text-base-content/80">
                   {project.role}
                 </div>
-                <div className="text-[10px] text-base-content/50 uppercase tracking-wider">
+                <div className="text-[10px] text-base-content/70 uppercase tracking-wider">
                   {project.date}
                 </div>
               </div>
@@ -420,21 +421,19 @@ export default function Projects({ isPreview = false, onNavigate }) {
               </button>
             </div>
           </div>
+          </Reveal>
         ))}
       </div>
 
       {/* Monochrome Halftone Tech Engine Feature Banner (Positioned Below Projects List) */}
       <div className="mt-8 mb-6 rounded-2xl overflow-hidden bg-base-200/40 border border-base-300/40 p-4 sm:p-6 relative group">
-        <div className="absolute inset-0 bg-halftone-grid opacity-20 pointer-events-none" />
+        {/* Slow gradient: three warm lights drifting past each other */}
+        <div className="ember" aria-hidden="true"><span /><span /><span /></div>
         <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
           {/* DaisyUI 5 hover-3d Component Wrapping the Monochrome Technical Diagram */}
           <div className="hover-3d w-full md:w-1/2 shrink-0">
             <figure className="rounded-xl overflow-hidden border border-base-300 bg-base-100 shadow-md">
-              <img
-                src="/projects_engine.png"
-                alt="Software Architecture & Systems Engine Diagram"
-                className="w-full h-auto object-cover contrast-125 hover:contrast-100 transition-all duration-300"
-              />
+              <EngineIllustration alt="Two hands assembling a machine from blocks labelled Agent, Engine, Core, Tools, APIs, Services, Data Flow and Connectors" />
             </figure>
             <div></div>
             <div></div>
@@ -455,7 +454,7 @@ export default function Projects({ isPreview = false, onNavigate }) {
               HOW I ENGINEER WITH AGENTS & SKILLS
             </h3>
             <p className="text-xs text-base-content/80 leading-relaxed font-sans">
-              I approach modern software engineering by combining rigorous architectural discipline with high-velocity <span className="font-semibold text-base-content">agentic workflows, custom domain skills, and MCP tool connections</span>. By authoring modular agent skills (<code className="text-neutral font-mono text-[11px] bg-base-300/60 px-1 py-0.5 rounded">.agents/skills</code>) and leveraging AI coding agents (<span className="font-semibold text-base-content">Anti-Gravity, Claude, Cursor</span>), I orchestrate autonomous development loops that enforce deterministic patterns, eliminate hallucinations, and accelerate enterprise delivery while ensuring pixel-perfect visual craft and type-safe resilience.
+              I use AI coding agents every day, with rules around them. I write <span className="font-semibold text-base-content">modular agent skills</span> (<code className="text-accent font-mono text-[11px] bg-base-100 px-1 py-0.5 rounded">.agents/skills</code>) and connect tools through <span className="font-semibold text-base-content">MCP</span>, so agents like <span className="font-semibold text-base-content">Claude, Cursor, and Antigravity</span> follow each project's patterns. Tests, automated checks, and human review decide what gets merged.
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px] text-base-content/70">
               <span className="bg-base-100 px-2 py-0.5 rounded border border-base-300/60 font-semibold">MODULAR AGENT SKILLS</span>

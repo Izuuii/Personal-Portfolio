@@ -26,8 +26,9 @@ export default function BounceCards({
   }, []);
 
   useEffect(() => {
+    let tween;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
+      tween = gsap.fromTo(
         ".bounce-card",
         {
           scale: 0,
@@ -41,12 +42,17 @@ export default function BounceCards({
           duration: 1.2,
           delay: animationDelay,
           stagger: animationStagger,
-          ease: easeType
+          ease: easeType,
+          paused: true
         }
       );
     }, containerRef);
+    const seen = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { tween.play(); seen.disconnect(); }
+    }, { threshold: 0.3 });
+    seen.observe(containerRef.current);
 
-    return () => ctx.revert();
+    return () => { seen.disconnect(); ctx.revert(); };
   }, [animationDelay, animationStagger, easeType, isMobile]);
 
   // Responsive transforms and dimensions (Prevent mobile horizontal overflow)

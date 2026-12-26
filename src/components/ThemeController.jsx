@@ -48,7 +48,7 @@ export default function ThemeController({ compact = false }) {
           className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-200 ${
             themeMode === 'system'
               ? 'bg-neutral text-neutral-content shadow-2xs scale-105'
-              : 'text-base-content/50 hover:text-base-content'
+              : 'text-base-content/70 hover:text-base-content'
           }`}
           title="System Preference"
           aria-label="System Preference"
@@ -63,7 +63,7 @@ export default function ThemeController({ compact = false }) {
           className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-200 ${
             themeMode === 'light'
               ? 'bg-neutral text-neutral-content shadow-2xs scale-105'
-              : 'text-base-content/50 hover:text-base-content'
+              : 'text-base-content/70 hover:text-base-content'
           }`}
           title="Light Mode"
           aria-label="Light Mode"
@@ -78,7 +78,7 @@ export default function ThemeController({ compact = false }) {
           className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-200 ${
             themeMode === 'dark'
               ? 'bg-neutral text-neutral-content shadow-2xs scale-105'
-              : 'text-base-content/50 hover:text-base-content'
+              : 'text-base-content/70 hover:text-base-content'
           }`}
           title="Dark Mode"
           aria-label="Dark Mode"
