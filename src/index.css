@@ -220,7 +220,8 @@ html.theme-switching *::after {
     radial-gradient(26rem 20rem at 8% 96%, rgb(255 255 255 / 0.04), transparent 72%);
 }
 
-[data-theme="dark"] .engineering-slab {
+[data-theme="dark"] .engineering-slab,
+[data-theme="dark"] .footer-clawd-banner {
   background-color: #0d0f14;
   border-color: rgb(255 255 255 / 0.11);
 }

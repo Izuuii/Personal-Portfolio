@@ -1,19 +1,18 @@
 import { useRef, useState } from 'react';
 import { Mail, Phone, ArrowUp, Copy, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
-import Scene3D from './Scene3D';
+import FooterClawd from './FooterClawd';
 
 const EMAIL = 'denverdeleon21@gmail.com';
-const CONTACT = { accent: '#ff6a3d' };
-const loadContact = () => import('../three/contact');
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
-  const sea = useRef(null);
+  const bannerRef = useRef(null);
+  const clawdRef = useRef(null);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(EMAIL);
-    sea.current?.ripple();
+    clawdRef.current?.celebrate();
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -24,22 +23,19 @@ export default function Footer() {
 
   return (
     <footer className="py-12 mt-8">
-      {/* Contact Callout Banner over a moving sea of dots */}
-      <div className="bg-neutral text-neutral-content rounded-2xl mb-10 relative overflow-hidden shadow-lg">
-        <Scene3D
-          load={loadContact}
-          options={CONTACT}
-          apiRef={sea}
-          className="absolute inset-0"
-          fallback={<div className="absolute top-0 right-0 w-48 h-48 bg-halftone-dots opacity-15 mask-radial-fade" />}
-        />
+      {/* Contact Callout Banner over Interactive Dot-Matrix Clawd Stage */}
+      <div
+        ref={bannerRef}
+        className="footer-clawd-banner bg-neutral text-neutral-content rounded-2xl mb-10 relative overflow-hidden shadow-xl border border-white/10"
+      >
+        <FooterClawd apiRef={clawdRef} bannerRef={bannerRef} />
 
-        <div className="relative p-6 pb-24 sm:p-8 sm:pb-28 md:px-10 md:pt-12 md:pb-28 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-xl">
+        <div className="relative z-10 p-6 pb-28 sm:p-8 sm:pb-32 md:px-10 md:pt-11 md:pb-32 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pointer-events-none">
+          <div className="space-y-3 max-w-xl pointer-events-auto">
             <span className="badge badge-outline border-white/30 text-white font-mono text-[10px] uppercase tracking-widest">
               Let's Connect
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight uppercase font-sans">
+            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight uppercase font-sans text-white">
               Ready to collaborate or hire?
             </h3>
             <p className="text-xs sm:text-sm text-neutral-content/80 font-sans leading-relaxed">
@@ -47,18 +43,18 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0 pointer-events-auto">
             <button
               onClick={handleCopyEmail}
-              className="btn btn-sm bg-white text-black hover:bg-neutral-200 border-0 font-mono text-xs gap-1.5 shadow-md"
+              className="btn btn-sm bg-white text-black hover:bg-neutral-200 border-0 font-mono text-xs gap-1.5 shadow-md rounded-lg"
             >
               {copied ? <Check size={14} className="text-accent-strong" /> : <Copy size={14} />}
               {copied ? 'Email Copied!' : 'Copy Email'}
             </button>
             <a
               href={`mailto:${EMAIL}`}
-              onClick={() => sea.current?.ripple()}
-              className="btn btn-sm bg-accent-strong hover:brightness-110 border-0 text-white font-mono text-xs gap-1.5 shadow-md"
+              onClick={() => clawdRef.current?.celebrate()}
+              className="btn btn-sm bg-accent-strong hover:brightness-110 border-0 text-white font-mono text-xs gap-1.5 shadow-md rounded-lg"
             >
               <Mail size={14} />
               Send Email
@@ -75,40 +71,40 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-[11px]">
-          <a 
-            href="mailto:denverdeleon21@gmail.com" 
+          <a
+            href="mailto:denverdeleon21@gmail.com"
             className="hover:text-base-content transition-colors flex items-center gap-1"
           >
             <Mail size={12} />
             Email
           </a>
-          <a 
-            href="tel:+639982323125" 
+          <a
+            href="tel:+639982323125"
             className="hover:text-base-content transition-colors flex items-center gap-1"
           >
             <Phone size={12} />
             +63 998 232 3125
           </a>
-          <a 
-            href="https://github.com/Izuuii" 
-            target="_blank" 
-            rel="noreferrer" 
+          <a
+            href="https://github.com/Izuuii"
+            target="_blank"
+            rel="noreferrer"
             className="hover:text-base-content transition-colors flex items-center gap-1"
           >
             <GithubIcon size={12} />
             GitHub
           </a>
-          <a 
-            href="https://www.linkedin.com/in/dan-denver-de-leon-1887ab272/" 
-            target="_blank" 
-            rel="noreferrer" 
+          <a
+            href="https://www.linkedin.com/in/dan-denver-de-leon-1887ab272/"
+            target="_blank"
+            rel="noreferrer"
             className="hover:text-base-content transition-colors flex items-center gap-1"
           >
             <LinkedinIcon size={12} />
             LinkedIn
           </a>
-          <button 
-            onClick={scrollToTop} 
+          <button
+            onClick={scrollToTop}
             className="btn btn-ghost btn-xs btn-square hover:bg-base-200 ml-2"
             aria-label="Back to top"
           >
