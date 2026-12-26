@@ -10,9 +10,10 @@ import {
   Menu,
   X,
   FileDown,
-  Download
-} from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+  Download,
+  GithubIcon,
+  LinkedinIcon
+} from './Icons';
 import ThemeController from './ThemeController';
 import AgentPlayground from './AgentPlayground';
 import { pathOf } from '../usePage';
@@ -42,12 +43,12 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
           className="flex items-center gap-3 cursor-pointer"
         >
           <div className="avatar">
-            <div className="w-8 h-8 rounded-full overflow-hidden">
-              <img src="/avatar.png" alt="Dan Denver" className="object-cover" />
+            <div className="portrait-mat w-8 h-8 rounded-full overflow-hidden border border-dotted border-base-300/90">
+              <img src="/avatar.png" alt="Dan Denver" className="portrait-img object-cover object-[50%_18%] scale-110" />
             </div>
           </div>
           <div>
-            <h1 className="font-semibold text-sm tracking-tight">Dan Denver De Leon</h1>
+            <h1 className="font-dot font-extrabold text-sm tracking-tight">Dan Denver De Leon</h1>
             <p className="text-[10px] font-mono text-base-content/70 uppercase tracking-wider">AI-Native Developer</p>
           </div>
         </div>
@@ -73,7 +74,7 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
 
       {/* Sidebar Container */}
       <aside className={`
-        fixed top-0 bottom-0 left-0 z-50 w-56 lg:w-60 bg-base-100 lg:border-r lg:border-base-300/40 flex flex-col justify-between p-4 overflow-y-auto transition-transform duration-300 ease-in-out
+        fixed top-0 bottom-0 left-0 z-50 w-56 lg:w-60 bg-base-100 lg:border-r lg:border-dotted lg:border-base-300/75 flex flex-col justify-between p-4 overflow-y-auto transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         pt-16 lg:pt-6
       `}>
@@ -83,25 +84,15 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
             onClick={() => handleNavClick('home')}
             className="flex items-center gap-3 pb-3 cursor-pointer group"
           >
-            {/* daisyUI 5 hover-3d avatar wrapper */}
-            <div className="hover-3d shrink-0">
-              <div className="avatar placeholder">
-                <div className="w-10 rounded-full shadow-sm overflow-hidden bg-neutral text-neutral-content">
-                  <img src="/avatar.png" alt="Dan Denver De Leon" className="object-cover" />
-                </div>
+            {/* Fixed dotted halftone avatar (no hover-3d interaction) */}
+            <div className="avatar shrink-0">
+              <div className="portrait-mat w-10 rounded-full shadow-xs overflow-hidden border border-dotted border-base-300/90">
+                <img src="/avatar.png" alt="Dan Denver De Leon" className="portrait-img object-cover object-[50%_18%] scale-110" />
               </div>
-              <div></div>
-              <div></div>
-              <div></div>
-              <div></div>
-              <div></div>
-              <div></div>
-              <div></div>
-              <div></div>
             </div>
 
             <div className="min-w-0 flex-1">
-              <h2 className="font-bold text-sm tracking-tight truncate">
+              <h2 className="font-dot font-extrabold text-base tracking-tight truncate leading-tight">
                 Dan Denver
               </h2>
               <p className="text-[9px] font-mono text-base-content/70 uppercase tracking-widest truncate">
@@ -160,14 +151,14 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
         <AgentPlayground />
 
         {/* Bottom Section */}
-        <div className="space-y-3 pt-4 border-t border-base-300/40 shrink-0">
+        <div className="space-y-3 pt-4 border-t border-dotted border-base-300/70 shrink-0">
           {/* Quick Resume & Compact Social Row (avoids duplicating full Hero links) */}
           <a
             href="/Dan-Denver-De-Leon-Resume.pdf"
             download="DAN_DENVER_DE_LEON_RESUME.pdf"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-2 text-[11px] font-mono text-base-content hover:border-accent/60 transition-colors font-medium bg-base-200/50 hover:bg-base-200 px-2.5 py-2 rounded-lg border border-base-300/50 shadow-2xs"
+            className="flex items-center gap-2 text-[11px] font-mono text-base-content hover:border-accent/60 transition-colors font-medium bg-base-200/50 hover:bg-base-200 px-2.5 py-2 rounded-lg border border-dotted border-base-300/80 shadow-2xs"
           >
             <FileDown size={13} className="shrink-0 text-accent" />
             <span>Resume (PDF)</span>
@@ -218,7 +209,7 @@ export default function Sidebar({ currentPage, setCurrentPage }) {
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-[10px] font-mono text-base-content/60 pt-2 border-t border-base-300/30 flex items-center justify-between">
+          <div className="text-[10px] font-mono text-base-content/60 pt-2 border-t border-dotted border-base-300/60 flex items-center justify-between">
             <span>© 2026 Dan Denver</span>
             <span>v1.1.0</span>
           </div>

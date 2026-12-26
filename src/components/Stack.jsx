@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { Code2, Layers, Monitor, Award, FolderGit2, Briefcase } from './Icons';
+import { DotTrail, PageBreadcrumb } from './SectionChrome';
 
 export default function Stack({ isPreview = false, onNavigate }) {
   const [inView, setInView] = useState(false);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
+  const rackCardRefs = useRef([]);
   const keyRefs = useRef({});
   const timersRef = useRef([]);
 
@@ -26,6 +28,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
   const fullStackCategories = [
     {
       category: 'FRONTEND',
+      icon: Code2,
       skills: [
         'TypeScript',
         'JavaScript (ES6+)',
@@ -44,6 +47,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
     },
     {
       category: 'BACKEND & APIS',
+      icon: Layers,
       skills: [
         'Python 3.12',
         'FastAPI',
@@ -62,6 +66,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
     },
     {
       category: 'DATABASES & CLOUD',
+      icon: FolderGit2,
       skills: [
         'Supabase PostgreSQL',
         'pgvector (Vector Search)',
@@ -77,6 +82,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
     },
     {
       category: 'AI & SYSTEMS',
+      icon: Award,
       skills: [
         'AI Coding Agents & Automation',
         'Autonomous Agent Workflows',
@@ -94,6 +100,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
     },
     {
       category: 'IOT & EMBEDDED',
+      icon: Monitor,
       skills: [
         'Arduino',
         'Sensors Telemetry',
@@ -103,6 +110,7 @@ export default function Stack({ isPreview = false, onNavigate }) {
     },
     {
       category: 'TOOLS & UTILITIES',
+      icon: Briefcase,
       skills: [
         'Anti-Gravity (AGY)',
         'Claude',
@@ -119,6 +127,8 @@ export default function Stack({ isPreview = false, onNavigate }) {
       ]
     }
   ];
+
+  const totalTools = fullStackCategories.reduce((sum, g) => sum + g.skills.length, 0);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -175,28 +185,42 @@ export default function Stack({ isPreview = false, onNavigate }) {
     });
   };
 
+  // Pointer-tracking burnt-orange border spotlight across the 6 rack cards
+  const handleRackPointerMove = (e) => {
+    rackCardRefs.current.forEach((card) => {
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+      card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+      card.style.setProperty('--spot-o', '1');
+    });
+  };
+
+  const handleRackPointerLeave = () => {
+    rackCardRefs.current.forEach((card) => {
+      if (!card) return;
+      card.style.setProperty('--spot-o', '0');
+    });
+  };
+
   return (
     <section ref={sectionRef} id="stack" className="py-10">
-      {/* Back to Home button on dedicated page */}
+      {/* Retro terminal breadcrumb on dedicated page */}
       {!isPreview && onNavigate && (
-        <div className="mb-6">
-          <button
-            onClick={() => onNavigate('home')}
-            className="btn btn-ghost btn-xs font-mono text-xs gap-1.5 text-base-content/70 hover:text-base-content"
-          >
-            <ArrowLeft size={13} />
-            Back to Home
-          </button>
-        </div>
+        <PageBreadcrumb
+          route="stack"
+          meta={`${totalTools} tools`}
+          onBack={() => onNavigate('home')}
+        />
       )}
 
       {/* Section Label Header */}
       <div className="mb-8">
-        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
+        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2.5">
           <span><span className="text-accent">03</span> — stack</span>
-          <span className="h-0.5 w-6 bg-accent inline-block" />
+          <DotTrail />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+        <h2 className="font-dot text-3xl sm:text-4xl font-extrabold tracking-tight text-base-content mt-1 leading-tight">
           {isPreview ? 'Core Stack' : 'Tech Stack'}
         </h2>
         <p className="text-sm text-base-content/70 mt-1.5 max-w-2xl leading-relaxed font-sans">
@@ -226,34 +250,58 @@ export default function Stack({ isPreview = false, onNavigate }) {
               style={{ '--key-delay': `${previewPills.length * 30}ms` }}
               className="keycap kbd font-mono text-xs px-3 py-1.5 bg-transparent border border-dashed border-base-300 rounded-lg text-base-content/75 hover:text-accent hover:border-accent cursor-pointer"
             >
-              + full stack ({fullStackCategories.reduce((sum, g) => sum + g.skills.length, 0)} tools)
+              + full stack ({totalTools} tools)
             </button>
           )}
         </div>
       ) : (
-        /* DEDICATED STACK PAGE: Categorized Mechanical Keycap Groups */
-        <div ref={gridRef} className={`keycap-grid space-y-8 pt-2 ${inView ? 'is-inview' : ''}`}>
-          {fullStackCategories.map((catGroup, gIdx) => (
-            <div key={catGroup.category} className="space-y-3">
-              <h3 className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest">
-                {catGroup.category}
-              </h3>
-              <div className="flex flex-wrap gap-2.5">
-                {catGroup.skills.map((skill, sIdx) => (
-                  <button
-                    type="button"
-                    key={skill}
-                    ref={(el) => { keyRefs.current[`cat${gIdx}-${sIdx}`] = el; }}
-                    onClick={() => strikeKey(`cat${gIdx}`, sIdx)}
-                    style={{ '--key-delay': `${Math.min(gIdx * 5 + sIdx, 24) * 22}ms` }}
-                    className="keycap kbd font-mono text-xs px-3 py-1.5 bg-base-100/95 border border-base-300/80 rounded-lg hover:border-accent hover:text-accent cursor-pointer select-none text-base-content/85"
-                  >
-                    {skill}
-                  </button>
-                ))}
+        /* DEDICATED STACK PAGE: Framed Dot-Matrix Hardware Rack Cards */
+        <div
+          ref={gridRef}
+          onPointerMove={handleRackPointerMove}
+          onPointerLeave={handleRackPointerLeave}
+          className={`keycap-grid grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 ${inView ? 'is-inview' : ''}`}
+        >
+          {fullStackCategories.map((catGroup, gIdx) => {
+            const CatIcon = catGroup.icon;
+            return (
+              <div
+                key={catGroup.category}
+                ref={(el) => { rackCardRefs.current[gIdx] = el; }}
+                className="stat-card relative rounded-2xl border border-dotted border-base-300/85 bg-base-200/35 p-5 overflow-hidden flex flex-col gap-4"
+              >
+                <div className="modal-dots opacity-80" aria-hidden="true" />
+                <div className="relative z-10 flex items-center justify-between gap-2 pb-3 border-b border-dotted border-base-300/80">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-7 h-7 rounded-lg bg-base-100 border border-base-300/70 flex items-center justify-center text-accent">
+                      <CatIcon size={14} />
+                    </span>
+                    <h3 className="text-[11px] font-mono font-semibold text-base-content uppercase tracking-widest">
+                      {catGroup.category}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[10px] text-base-content/55 px-2 py-0.5 rounded-md bg-base-100/80 border border-base-300/50">
+                    {catGroup.skills.length}
+                  </span>
+                </div>
+
+                <div className="relative z-10 flex flex-wrap gap-2">
+                  {catGroup.skills.map((skill, sIdx) => (
+                    <button
+                      type="button"
+                      key={skill}
+                      ref={(el) => { keyRefs.current[`cat${gIdx}-${sIdx}`] = el; }}
+                      onClick={() => strikeKey(`cat${gIdx}`, sIdx)}
+                      style={{ '--key-delay': `${Math.min(gIdx * 4 + sIdx, 24) * 20}ms` }}
+                      className="keycap kbd font-mono text-xs px-2.5 py-1.5 bg-base-100/95 border border-base-300/80 rounded-lg hover:border-accent hover:text-accent cursor-pointer select-none text-base-content/85"
+                    >
+                      {skill}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </section>

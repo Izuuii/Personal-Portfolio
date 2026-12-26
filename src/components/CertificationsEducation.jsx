@@ -5,14 +5,29 @@ import {
   CheckCircle2,
   ExternalLink,
   X,
-  ArrowLeft,
   ArrowRight,
   Eye
-} from 'lucide-react';
+} from './Icons';
 import CertFanDeck from './CertFanDeck';
+import { DotTrail, PageBreadcrumb } from './SectionChrome';
 
 export default function CertificationsEducation({ isPreview = false, onNavigate }) {
   const [selectedCertModal, setSelectedCertModal] = useState(null);
+
+  const handleCertGridPointerMove = (e) => {
+    e.currentTarget.querySelectorAll('.stat-card').forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+      card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+      card.style.setProperty('--spot-o', '1');
+    });
+  };
+
+  const handleCertGridPointerLeave = (e) => {
+    e.currentTarget.querySelectorAll('.stat-card').forEach((card) => {
+      card.style.setProperty('--spot-o', '0');
+    });
+  };
 
   const education = {
     degree: 'Bachelor of Science in Information Technology',
@@ -209,26 +224,22 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
 
   return (
     <section id="certifications" className="py-10">
-      {/* Back to Home button on dedicated page */}
+      {/* Retro terminal breadcrumb on dedicated page */}
       {!isPreview && onNavigate && (
-        <div className="mb-6">
-          <button
-            onClick={() => onNavigate('home')}
-            className="btn btn-ghost btn-xs font-mono text-xs gap-1.5 text-base-content/70 hover:text-base-content"
-          >
-            <ArrowLeft size={13} />
-            Back to Home
-          </button>
-        </div>
+        <PageBreadcrumb
+          route="certifications"
+          meta={`${allCerts.length} credentials`}
+          onBack={() => onNavigate('home')}
+        />
       )}
 
       {/* Section Label Header */}
       <div className="mb-8">
-        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
+        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2.5">
           <span><span className="text-accent">05</span> — certifications</span>
-          <span className="h-0.5 w-6 bg-accent inline-block" />
+          <DotTrail />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+        <h2 className="font-dot text-3xl sm:text-4xl font-extrabold tracking-tight text-base-content mt-1 leading-tight">
           {isPreview ? 'Certifications & Credentials' : 'Certifications & Education'}
         </h2>
         <p className="text-sm text-base-content/70 mt-1.5 font-sans">
@@ -251,14 +262,18 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
                 {catGroup.name}
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div
+                onPointerMove={handleCertGridPointerMove}
+                onPointerLeave={handleCertGridPointerLeave}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+              >
                 {catGroup.certs.map((cert) => (
                   <div
                     key={cert.id}
                     onClick={() => setSelectedCertModal(cert)}
-                    className="card card-sm group cursor-pointer bg-base-100/85 border border-base-300/60 hover:border-accent/60 hover:-translate-y-1 shadow-xs hover:shadow-lg transition-all duration-200 overflow-hidden"
+                    className="stat-card card card-sm relative group cursor-pointer bg-base-100/85 border border-dotted border-base-300/85 hover:-translate-y-1 shadow-xs hover:shadow-lg transition-all duration-200 overflow-hidden"
                   >
-                    <figure className="relative aspect-[4/3] bg-base-200/60 p-2.5 overflow-hidden border-b border-base-300/40">
+                    <figure className="relative aspect-[4/3] bg-base-200/60 p-2.5 overflow-hidden border-b border-dotted border-base-300/70">
                       <img
                         src={cert.image}
                         alt={cert.title}
@@ -297,55 +312,63 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
           ))
         )}
 
-        {/* Education Block Below (Only on Dedicated Page) */}
+        {/* Education Dark Ink Showcase Slab (Only on Dedicated Page) */}
         {!isPreview && (
-          <div id="education" className="bg-base-200/40 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between border border-base-300/40">
-            <div>
-              <div className="flex items-center justify-between pb-3 border-b border-base-300/40">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-neutral text-neutral-content">
-                    <GraduationCap size={18} />
+          <div id="education" className="engineering-slab bg-neutral text-neutral-content rounded-2xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between border border-white/10 shadow-xl">
+            <div className="slab-dots" aria-hidden="true" />
+            <span className="pointer-events-none absolute top-3 left-3 w-3 h-3 border-t border-l border-white/20 rounded-tl-xs" aria-hidden="true" />
+            <span className="pointer-events-none absolute top-3 right-3 w-3 h-3 border-t border-r border-white/20 rounded-tr-xs" aria-hidden="true" />
+            <span className="pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b border-l border-white/20 rounded-bl-xs" aria-hidden="true" />
+            <span className="pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/20 rounded-br-xs" aria-hidden="true" />
+
+            <div className="relative z-10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-dotted border-white/15">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 rounded-xl bg-white/10 border border-white/15 text-[#ff6a3d]">
+                    <GraduationCap size={20} />
                   </div>
                   <div>
-                    <span className="badge badge-neutral font-mono text-[10px] uppercase">Higher Education</span>
-                    <h3 className="font-bold text-base text-base-content tracking-tight mt-0.5">
+                    <span className="badge badge-outline border-white/25 text-white/90 font-mono text-[10px] uppercase tracking-widest">
+                      Higher Education
+                    </span>
+                    <h3 className="font-dot font-extrabold text-lg sm:text-xl text-white tracking-tight mt-1 leading-snug">
                       {education.degree}
                     </h3>
                   </div>
                 </div>
-                <span className="font-mono text-xs text-base-content/70 flex items-center gap-1">
-                  <Calendar size={12} />
+                <span className="font-mono text-xs text-white/75 flex items-center gap-1.5 shrink-0">
+                  <Calendar size={12} className="text-[#ff6a3d]" />
                   {education.years}
                 </span>
               </div>
 
               <div className="mt-4 space-y-1">
-                <p className="text-xs font-mono font-semibold text-base-content/90">
+                <p className="text-xs font-mono font-semibold text-white/95">
                   {education.institution}
                 </p>
-                <p className="text-xs text-base-content/70">
+                <p className="text-xs text-neutral-content/75">
                   Location: {education.location}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-base-300/40">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-base-content/70 mb-2">
-                  Core Competencies & Specializations
+              <div className="mt-4 pt-4 border-t border-dotted border-white/15">
+                <p className="text-[11px] font-mono uppercase tracking-wider text-white/65 mb-2.5">
+                  Core Competencies &amp; Specializations
                 </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-base-content/80">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/85">
                   {education.courses.map((course, idx) => (
-                    <li key={idx} className="flex items-center gap-1.5 bg-base-100/60 p-2 rounded-md font-sans">
-                      <CheckCircle2 size={12} className="text-accent shrink-0" />
-                      <span className="text-[11px]">{course}</span>
+                    <li key={idx} className="flex items-center gap-2 bg-white/[0.06] border border-white/10 p-2.5 rounded-lg font-sans">
+                      <CheckCircle2 size={13} className="text-[#ff6a3d] shrink-0" />
+                      <span className="text-xs">{course}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-base-300/40 flex items-center justify-between text-xs font-mono">
-              <span className="text-base-content/70">Degree Status</span>
-              <span className="badge badge-ghost badge-sm font-mono text-[10px]">Graduated 2025</span>
+            <div className="relative z-10 mt-5 pt-3.5 border-t border-dotted border-white/15 flex items-center justify-between text-xs font-mono">
+              <span className="text-white/65">Degree Status</span>
+              <span className="badge badge-outline border-white/20 text-white/90 badge-sm font-mono text-[10px]">Graduated 2025</span>
             </div>
           </div>
         )}
@@ -367,7 +390,10 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
       {/* High-Res Certificate Preview Modal */}
       {selectedCertModal && (
         <dialog className="modal modal-open bg-black/70 backdrop-blur-sm z-50">
-          <div className="modal-box max-w-3xl bg-base-100 shadow-2xl p-6 relative rounded-2xl">
+          <div className="modal-box max-w-3xl bg-base-100 border border-base-300 shadow-2xl p-6 relative rounded-2xl overflow-hidden">
+            <div className="modal-dots" aria-hidden="true" />
+            <span className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-base-content/20 rounded-tl-xs" aria-hidden="true" />
+            <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-base-content/20 rounded-br-xs" aria-hidden="true" />
             <button
               onClick={() => setSelectedCertModal(null)}
               className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-base-content/70 hover:text-base-content z-10 bg-base-100/80"
@@ -403,7 +429,7 @@ export default function CertificationsEducation({ isPreview = false, onNavigate 
                 {selectedCertModal.description}
               </p>
 
-              <div className="pt-3 border-t border-base-200 flex items-center justify-between">
+              <div className="pt-3 border-t border-dotted border-base-300/80 flex items-center justify-between">
                 <a
                   href={selectedCertModal.image}
                   target="_blank"

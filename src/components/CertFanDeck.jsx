@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Eye, ShieldCheck } from 'lucide-react';
+import { ExternalLink, Eye, ShieldCheck } from './Icons';
 
 // Base symmetric fan poses: [x, y, rotate, zIndex]
 const DESKTOP_POSES = [
@@ -151,10 +151,10 @@ export default function CertFanDeck({ certs = [], onSelect }) {
               }}
               style={getCardStyle(idx)}
               aria-label={`Inspect ${cert.title}`}
-              className={`cert-fan-card absolute rounded-xl overflow-hidden bg-white p-1.5 cursor-pointer border transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`cert-fan-card absolute rounded-xl overflow-hidden bg-white p-1.5 cursor-pointer border-2 border-dotted transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isHighlighted
-                  ? 'border-accent/80 shadow-[0_22px_45px_-14px_rgba(0,0,0,0.38)]'
-                  : 'border-base-300/90 shadow-[0_12px_28px_-12px_rgba(0,0,0,0.25)]'
+                  ? 'border-accent shadow-[0_22px_45px_-14px_rgba(0,0,0,0.38)]'
+                  : 'border-base-300 shadow-[0_12px_28px_-12px_rgba(0,0,0,0.25)]'
               }`}
             >
               <img
@@ -169,7 +169,7 @@ export default function CertFanDeck({ certs = [], onSelect }) {
       </div>
 
       {/* Live Caption Bar + Quick Dot Selector */}
-      <div className="max-w-2xl mx-auto rounded-xl border border-base-300/60 bg-base-200/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="max-w-2xl mx-auto rounded-xl border border-dotted border-base-300/90 bg-base-200/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0 space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[10px] uppercase tracking-wider text-base-content/60">
@@ -222,7 +222,7 @@ export default function CertFanDeck({ certs = [], onSelect }) {
                 href={activeCert.verifyUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline btn-xs font-mono text-[11px] gap-1 rounded-lg border-base-300 hover:border-accent hover:bg-transparent hover:text-accent"
+                className="btn btn-outline btn-xs font-mono text-[11px] gap-1 rounded-lg border-dotted border-base-300/90 hover:border-accent hover:bg-transparent hover:text-accent"
               >
                 Verify
                 <ExternalLink size={10} />
@@ -231,7 +231,7 @@ export default function CertFanDeck({ certs = [], onSelect }) {
             <button
               type="button"
               onClick={() => onSelect?.(activeCert)}
-              className="btn btn-ghost btn-xs font-mono text-[11px] gap-1 rounded-lg bg-base-100/80 hover:bg-base-100"
+              className="btn btn-ghost btn-xs font-mono text-[11px] gap-1 rounded-lg bg-base-100/80 border border-dotted border-base-300/80 hover:border-accent hover:bg-base-100"
             >
               <Eye size={11} />
               Inspect

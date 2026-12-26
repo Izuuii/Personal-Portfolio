@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from './Icons';
 import ProjectModal from './ProjectModal';
 import EngineIllustration from './EngineIllustration';
 import Reveal from './Reveal';
+import { DotTrail, PageBreadcrumb } from './SectionChrome';
 
 export default function Projects({ isPreview = false, onNavigate }) {
   const [selectedFilter, setSelectedFilter] = useState('All');
@@ -319,50 +320,60 @@ export default function Projects({ isPreview = false, onNavigate }) {
 
   return (
     <section id="projects" className="py-10">
-      {/* Back to Home button on dedicated page */}
+      {/* Retro terminal breadcrumb on dedicated page */}
       {!isPreview && onNavigate && (
-        <div className="mb-6">
-          <button
-            onClick={() => onNavigate('home')}
-            className="btn btn-ghost btn-xs font-mono text-xs gap-1.5 text-base-content/70 hover:text-base-content"
-          >
-            <ArrowLeft size={13} />
-            Back to Home
-          </button>
-        </div>
+        <PageBreadcrumb
+          route="projects"
+          meta={`${projects.length} works`}
+          onBack={() => onNavigate('home')}
+        />
       )}
 
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div className="flex flex-col gap-5 mb-8">
         <div>
-          <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
-            <span><span className="text-accent">01</span> — projects & engineering craft</span>
-            <span className="h-0.5 w-6 bg-accent inline-block" />
+          <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2.5">
+            <span><span className="text-accent">01</span> — projects &amp; engineering craft</span>
+            <DotTrail />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+          <h2 className="font-dot text-3xl sm:text-4xl font-extrabold tracking-tight text-base-content mt-1 leading-tight">
             {isPreview ? 'Featured Projects' : 'All Projects & Works'}
           </h2>
         </div>
 
-        {/* DaisyUI Tabs for filtering */}
+        {/* Tactile mechanical keycap filters with per-category counts */}
         {!isPreview && (
-          <div className="tabs tabs-box bg-base-200/60 p-1 rounded-xl self-start sm:self-auto font-mono text-xs flex-wrap">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedFilter(cat)}
-                className={`tab tab-xs rounded-lg transition-all ${selectedFilter === cat ? 'tab-active font-bold shadow-xs' : 'text-base-content/70'
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs" role="tablist" aria-label="Filter projects by category">
+            {categories.map((cat) => {
+              const count = cat === 'All' ? projects.length : projects.filter((p) => p.category === cat).length;
+              const active = selectedFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedFilter(cat)}
+                  className={`keycap-sm inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] cursor-pointer select-none ${
+                    active
+                      ? 'is-active-key bg-base-content text-base-100 border-base-content font-semibold'
+                      : 'bg-base-100/90 text-base-content/75 border-base-300/80 hover:border-accent hover:text-accent'
                   }`}
-              >
-                {cat}
-              </button>
-            ))}
+                >
+                  {active && <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />}
+                  <span>{cat}</span>
+                  <span className={`text-[10px] ${active ? 'text-base-100/70' : 'text-base-content/45'}`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
 
-      {/* Projects List View (Replacing Card View) */}
-      <div className="divide-y divide-base-300/40">
+      {/* Projects List View */}
+      <div className="divide-y divide-dotted divide-base-300/80">
         {displayedProjects.map((project) => (
           <Reveal key={project.id}>
           <div
@@ -439,39 +450,29 @@ export default function Projects({ isPreview = false, onNavigate }) {
         <span className="pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b border-l border-white/20 rounded-bl-xs" aria-hidden="true" />
         <span className="pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b border-r border-white/20 rounded-br-xs" aria-hidden="true" />
 
-        <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 relative z-10">
-          {/* DaisyUI 5 hover-3d Component Wrapping the Monochrome Technical Diagram */}
-          <div className="hover-3d w-full md:w-[46%] shrink-0">
-            <figure className="rounded-xl overflow-hidden border border-white/15 bg-base-100 shadow-2xl">
-              <EngineIllustration alt="Two hands assembling a machine from blocks labelled Agent, Engine, Core, Tools, APIs, Services, Data Flow and Connectors" />
-            </figure>
-            <div></div>
-            <div></div>
-            <div></div>
-            <div></div>
-            <div></div>
-            <div></div>
-            <div></div>
-            <div></div>
+        <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 relative">
+          {/* Seamless Floating Blueprint Engine (no inner box container) */}
+          <div className="w-full md:w-[46%] shrink-0">
+            <EngineIllustration alt="Two hands assembling a machine from blocks labelled Agent, Engine, Core, Tools, APIs, Services, Data Flow and Connectors" />
           </div>
 
           {/* Architecture & Engineering Process Banner Description */}
           <div className="space-y-3.5 font-sans">
-            <span className="badge badge-outline border-white/25 text-white/90 font-mono text-[10px] uppercase tracking-widest">
+            <span className="badge badge-outline border-dotted border-white/30 text-white/90 font-mono text-[10px] uppercase tracking-widest">
               Agentic Engineering &amp; Craft
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            <h3 className="font-dot text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
               How I Engineer with Agents &amp; Skills
             </h3>
             <p className="text-sm text-neutral-content/80 leading-relaxed font-sans">
-              I use AI coding agents every day, with rules around them. I write <span className="font-semibold text-white">modular agent skills</span> (<code className="text-[#ff6a3d] font-mono text-xs bg-white/10 border border-white/10 px-1.5 py-0.5 rounded">.agents/skills</code>) and connect tools through <span className="font-semibold text-white">MCP</span>, so agents like <span className="font-semibold text-white">Claude, Cursor, and Antigravity</span> follow each project's patterns. Tests, automated checks, and human review decide what gets merged.
+              I use AI coding agents every day, with rules around them. I write <span className="font-semibold text-white">modular agent skills</span> (<code className="text-[#ff6a3d] font-mono text-xs bg-white/10 border border-dotted border-white/20 px-1.5 py-0.5 rounded">.agents/skills</code>) and connect tools through <span className="font-semibold text-white">MCP</span>, so agents like <span className="font-semibold text-white">Claude, Cursor, and Antigravity</span> follow each project's patterns. Tests, automated checks, and human review decide what gets merged.
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1 font-mono text-[10px] text-white/85">
-              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">MODULAR AGENT SKILLS</span>
-              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">AGENTIC WORKFLOWS</span>
-              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">MCP TOOL CALLING</span>
-              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">STATE CACHING</span>
-              <span className="bg-white/[0.07] px-2.5 py-1 rounded-md border border-white/12 font-semibold hover:border-[#ff6a3d]/60 hover:text-white transition-colors">REST &amp; WEBSOCKET APIS</span>
+              <span className="bg-white/[0.06] px-2.5 py-1 rounded-md border border-dotted border-white/20 font-semibold hover:border-[#ff6a3d] hover:text-white transition-colors">MODULAR AGENT SKILLS</span>
+              <span className="bg-white/[0.06] px-2.5 py-1 rounded-md border border-dotted border-white/20 font-semibold hover:border-[#ff6a3d] hover:text-white transition-colors">AGENTIC WORKFLOWS</span>
+              <span className="bg-white/[0.06] px-2.5 py-1 rounded-md border border-dotted border-white/20 font-semibold hover:border-[#ff6a3d] hover:text-white transition-colors">MCP TOOL CALLING</span>
+              <span className="bg-white/[0.06] px-2.5 py-1 rounded-md border border-dotted border-white/20 font-semibold hover:border-[#ff6a3d] hover:text-white transition-colors">STATE CACHING</span>
+              <span className="bg-white/[0.06] px-2.5 py-1 rounded-md border border-dotted border-white/20 font-semibold hover:border-[#ff6a3d] hover:text-white transition-colors">REST &amp; WEBSOCKET APIS</span>
             </div>
           </div>
         </div>

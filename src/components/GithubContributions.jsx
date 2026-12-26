@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink } from './Icons';
+import { DotTrail } from './SectionChrome';
 
 const THIS_YEAR = new Date().getFullYear();
 const YEARS = [THIS_YEAR, THIS_YEAR - 1];
@@ -119,11 +120,11 @@ export default function GithubContributions({ username = 'Izuuii' }) {
       {/* Top Section Header with Username Link */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
+          <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2.5">
             <span><span className="text-accent">04</span> — github</span>
-            <span className="h-0.5 w-6 bg-accent inline-block" />
+            <DotTrail />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+          <h2 className="font-dot text-3xl sm:text-4xl font-extrabold tracking-tight text-base-content mt-1 leading-tight">
             GitHub Activity
           </h2>
         </div>

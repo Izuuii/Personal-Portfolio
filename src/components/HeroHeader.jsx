@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Mail, ArrowUpRight, Code2, Check, FileDown, Download } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
-import Scene3D from './Scene3D';
-
-const loadPortrait = () => import('../three/portrait');
-const PORTRAIT = { src: '/avatar.png' };
+import { Mail, ArrowUpRight, Code2, Check, FileDown, Download, GithubIcon, LinkedinIcon } from './Icons';
+import DotPortrait from './DotPortrait';
 
 const ROLE_TEXT = 'AI-NATIVE DEVELOPER | FRONT-END & FULL STACK';
 const CIPHER_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+-_#';
@@ -18,7 +14,6 @@ const STATS = [
 
 export default function HeroHeader() {
   const [copied, setCopied] = useState(false);
-  const portrait = useRef(null);
   const roleRef = useRef(null);
   const roleRafRef = useRef(0);
   const statsGridRef = useRef(null);
@@ -156,17 +151,12 @@ export default function HeroHeader() {
     <header className="pt-6 pb-10 space-y-6">
       {/* Avatar & Narrative Bio Header */}
       <div className="flex flex-col md:flex-row items-start gap-6 md:gap-8 pt-2">
-        {/* Halftone portrait: dots that follow the pointer. Tap it to scatter them. */}
-        <div className="shrink-0 relative group">
-          <Scene3D
-            load={loadPortrait}
-            options={PORTRAIT}
-            apiRef={portrait}
-            onClick={() => portrait.current?.scatter()}
-            role="img"
-            aria-label="Dan Denver De Leon, portrait made of ink dots"
-            className="portrait relative w-44 h-44 md:w-60 md:h-60 overflow-hidden cursor-pointer"
-            fallback={<img src="/avatar.png" alt="" className="w-full h-full object-cover grayscale contrast-125" />}
+        {/* Fixed circular halftone dot portrait (no hover or click interaction) */}
+        <div className="shrink-0 relative">
+          <DotPortrait
+            src="/avatar.png"
+            className="w-44 h-44 md:w-60 md:h-60"
+            ariaLabel="Dan Denver De Leon, dotted halftone portrait"
           />
         </div>
 
@@ -188,7 +178,7 @@ export default function HeroHeader() {
 
           {/* Name & Role Title */}
           <div>
-            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-sans text-base-content uppercase">
+            <h1 className="font-dot text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-base-content uppercase leading-[1.05]">
               Dan Denver De Leon
             </h1>
             <p
@@ -224,7 +214,7 @@ export default function HeroHeader() {
               onClick={handleCopyEmail}
               className="btn btn-outline btn-sm gap-1.5 font-mono text-xs rounded-lg border-base-300 hover:border-accent hover:bg-transparent hover:text-accent"
             >
-              {copied ? <Check size={14} className="text-accent" /> : <Mail size={14} />}
+              {copied ? <Check size={14} className="text-accent dot-pop" /> : <Mail size={14} />}
               <span>{copied ? 'Copied Email' : 'Email Me'}</span>
             </button>
             <a
@@ -256,19 +246,19 @@ export default function HeroHeader() {
         ref={statsGridRef}
         onPointerMove={handleStatsPointerMove}
         onPointerLeave={handleStatsPointerLeave}
-        className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono pt-4 border-t border-base-300/40"
+        className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono pt-4 border-t border-dotted border-base-300/80"
       >
         {STATS.map((stat, idx) => (
           <div
             key={stat.label}
             ref={(el) => { statCardRefs.current[idx] = el; }}
-            className="stat-card relative p-3 rounded-xl bg-base-200/40 border border-base-300/40 overflow-hidden group"
+            className="stat-card relative p-3 rounded-xl bg-base-200/40 border border-dotted border-base-300/80 overflow-hidden group"
           >
-            <span className="relative z-10 text-base font-extrabold text-base-content tabular-nums block">
+            <span className="relative z-10 font-dot text-xl font-black text-base-content tabular-nums block leading-tight">
               <span ref={(el) => { statNumRefs.current[idx] = el; }}>{stat.target}</span>
               <span className="text-accent">{stat.suffix}</span>
             </span>
-            <span className="relative z-10 text-[10px] text-base-content/70 uppercase tracking-widest block">
+            <span className="relative z-10 text-[10px] text-base-content/70 uppercase tracking-widest block mt-0.5">
               {stat.label}
             </span>
           </div>

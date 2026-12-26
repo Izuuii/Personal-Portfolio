@@ -6,6 +6,7 @@ import Stack from './components/Stack';
 import GithubContributions from './components/GithubContributions';
 import CertificationsEducation from './components/CertificationsEducation';
 import Footer from './components/Footer';
+import { ScrollProgressBar } from './components/SectionChrome';
 import { usePage } from './usePage';
 
 export default function App() {
@@ -13,6 +14,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-base-100 text-base-content antialiased overflow-x-hidden">
+      <ScrollProgressBar />
+
       {/* Sidebar Navigation */}
       <Sidebar currentPage={currentPage} setCurrentPage={handlePageChange} />
 

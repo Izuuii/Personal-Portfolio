@@ -450,7 +450,7 @@ export default function AgentPlayground() {
     <div
       ref={stageRef}
       title="Click to sync Claude, Codex, and Gemini"
-      className="agent-stage relative flex-1 min-h-[150px] my-3 rounded-xl border border-base-300/50 bg-base-200/35 overflow-hidden cursor-pointer select-none"
+      className="agent-stage relative flex-1 min-h-[150px] my-3 rounded-xl border border-dotted border-base-300/80 bg-base-200/35 overflow-hidden cursor-pointer select-none"
     >
       {/* Subtle architectural dot grid */}
       <div className="absolute inset-0 bg-halftone-dots opacity-[0.07] pointer-events-none" aria-hidden="true" />
@@ -526,13 +526,13 @@ export default function AgentPlayground() {
         ))}
       </svg>
 
-      {/* The 3 mascot actors: Claude (Clawd), Codex (cloud >_), Gemini */}
+      {/* The 3 dot-matrix mascot actors: Claude (Clawd), Codex (cloud >_), Gemini */}
       <div
         ref={(el) => { nodeRefs.current[0] = el; }}
         className="agent-actor"
         aria-label="Claude Code"
       >
-        <ClaudeIcon width={36} className="drop-shadow-[0_4px_10px_rgba(217,119,87,0.35)]" />
+        <ClaudeIcon width={42} className="drop-shadow-[0_4px_10px_rgba(217,119,87,0.35)]" />
       </div>
 
       <div
@@ -540,7 +540,7 @@ export default function AgentPlayground() {
         className="agent-actor"
         aria-label="OpenAI Codex"
       >
-        <CodexIcon size={36} className="drop-shadow-[0_4px_12px_rgba(88,112,255,0.35)]" />
+        <CodexIcon size={40} className="drop-shadow-[0_4px_12px_rgba(88,112,255,0.35)]" />
       </div>
 
       <div
@@ -548,7 +548,7 @@ export default function AgentPlayground() {
         className="agent-actor"
         aria-label="Google Gemini"
       >
-        <GeminiIcon size={30} className="drop-shadow-[0_4px_12px_rgba(142,117,255,0.38)]" />
+        <GeminiIcon size={34} className="drop-shadow-[0_4px_12px_rgba(142,117,255,0.38)]" />
       </div>
     </div>
   );

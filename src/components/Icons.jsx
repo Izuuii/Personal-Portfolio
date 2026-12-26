@@ -1,153 +1,593 @@
-export function GithubIcon({ size = 16, className = "" }) {
+/**
+ * Unified retro LED / dot-matrix icon system.
+ * Every UI icon and AI mascot renders as crisp circular SVG dots so the entire
+ * portfolio shares one cohesive halftone / dot-matrix visual language.
+ */
+
+function parseMatrix(rows, radius = 0.42) {
+  const dots = [];
+  const height = rows.length;
+  const width = rows[0]?.length || 0;
+  let idx = 0;
+  for (let y = 0; y < height; y += 1) {
+    const row = rows[y];
+    for (let x = 0; x < row.length; x += 1) {
+      const ch = row[x];
+      if (ch !== '.') {
+        dots.push({ x, y, ch, idx });
+        idx += 1;
+      }
+    }
+  }
+  return { dots, width, height, radius };
+}
+
+function DotMatrix({ glyph, size = 16, className = '', ...rest }) {
+  const { dots, width, height, radius } = glyph;
+  const scaledWidth = width === height ? size : Number(((size * width) / height).toFixed(2));
   return (
     <svg
-      width={size}
+      width={scaledWidth}
       height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
+      viewBox={`0 0 ${width} ${height}`}
+      fill="currentColor"
+      className={`dot-icon ${className}`}
+      aria-hidden="true"
+      {...rest}
     >
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
+      {dots.map((d) => (
+        <circle
+          key={`${d.x}-${d.y}`}
+          cx={d.x + 0.5}
+          cy={d.y + 0.5}
+          r={radius}
+          style={{ '--dot-i': d.idx }}
+        />
+      ))}
     </svg>
   );
 }
 
-export function LinkedinIcon({ size = 16, className = "" }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
+const GLYPHS = {
+  // Navigation (9x9)
+  Home: parseMatrix([
+    '....#....',
+    '...###...',
+    '..##.##..',
+    '.##...##.',
+    '##.....##',
+    '.#.....#.',
+    '.#.###.#.',
+    '.#.#.#.#.',
+    '.#######.',
+  ]),
+  FolderGit2: parseMatrix([
+    '.####....',
+    '#....####',
+    '#.......#',
+    '#..#..#.#',
+    '#..####.#',
+    '#..#....#',
+    '#.......#',
+    '.#######.',
+    '.........',
+  ]),
+  Briefcase: parseMatrix([
+    '...###...',
+    '..#...#..',
+    '.#######.',
+    '#.......#',
+    '###.#.###',
+    '#.......#',
+    '#.......#',
+    '.#######.',
+    '.........',
+  ]),
+  Layers: parseMatrix([
+    '....#....',
+    '..##.##..',
+    '##.....##',
+    '..##.##..',
+    '#...#...#',
+    '..##.##..',
+    '#...#...#',
+    '..##.##..',
+    '....#....',
+  ]),
+  Award: parseMatrix([
+    '..#####..',
+    '.#.....#.',
+    '.#..#..#.',
+    '.#.....#.',
+    '..#####..',
+    '..#...#..',
+    '..#...#..',
+    '.#..#..#.',
+    '.#.....#.',
+  ]),
 
-/** Claude Code pixel mascot (Clawd) with blinking eyes and subtle walking legs */
-export function ClaudeIcon({ width = 36, className = "" }) {
-  const height = Math.round((width * 10) / 16);
+  // Theme Switcher (9x9)
+  Monitor: parseMatrix([
+    '.#######.',
+    '#.......#',
+    '#.......#',
+    '#.......#',
+    '#.......#',
+    '.#######.',
+    '....#....',
+    '..#####..',
+    '.........',
+  ]),
+  Sun: parseMatrix([
+    '....#....',
+    '.#.....#.',
+    '...###...',
+    '..#####..',
+    '#.#####.#',
+    '..#####..',
+    '...###...',
+    '.#.....#.',
+    '....#....',
+  ]),
+  Moon: parseMatrix([
+    '...###...',
+    '..###....',
+    '.##......',
+    '.##......',
+    '.##......',
+    '.##....#.',
+    '..###.##.',
+    '...####..',
+    '.........',
+  ]),
+
+  // Arrows & Chrome (7x7 / 9x9)
+  ArrowRight: parseMatrix([
+    '...#...',
+    '....#..',
+    '.....#.',
+    '#######',
+    '.....#.',
+    '....#..',
+    '...#...',
+  ], 0.43),
+  ArrowLeft: parseMatrix([
+    '...#...',
+    '..#....',
+    '.#.....',
+    '#######',
+    '.#.....',
+    '..#....',
+    '...#...',
+  ], 0.43),
+  ArrowUp: parseMatrix([
+    '...#...',
+    '..###..',
+    '.#.#.#.',
+    '#..#..#',
+    '...#...',
+    '...#...',
+    '...#...',
+  ], 0.43),
+  ArrowUpRight: parseMatrix([
+    '.......',
+    '..#####',
+    '.....##',
+    '....#.#',
+    '...#..#',
+    '..#....',
+    '.#.....',
+  ], 0.43),
+  ExternalLink: parseMatrix([
+    '.....####',
+    '.......##',
+    '.####.#.#',
+    '#....#..#',
+    '#...#....',
+    '#.......#',
+    '#.......#',
+    '.#######.',
+    '.........',
+  ]),
+  Menu: parseMatrix([
+    '.......',
+    '#######',
+    '.......',
+    '#######',
+    '.......',
+    '#######',
+    '.......',
+  ], 0.43),
+  X: parseMatrix([
+    '.......',
+    '.#...#.',
+    '..#.#..',
+    '...#...',
+    '..#.#..',
+    '.#...#.',
+    '.......',
+  ], 0.43),
+
+  // Contact, File & Actions
+  Mail: parseMatrix([
+    '.........',
+    '.#######.',
+    '##.....##',
+    '#.#...#.#',
+    '#..#.#..#',
+    '#...#...#',
+    '#.......#',
+    '.#######.',
+    '.........',
+  ]),
+  Phone: parseMatrix([
+    '.##......',
+    '###......',
+    '.##......',
+    '..#......',
+    '..##.....',
+    '...##....',
+    '....##.##',
+    '.....####',
+    '......##.',
+  ]),
+  FileDown: parseMatrix([
+    '.#####...',
+    '.#...##..',
+    '.#....##.',
+    '.#..#..#.',
+    '.#..#..#.',
+    '.#.###.#.',
+    '.#..#..#.',
+    '.#######.',
+    '.........',
+  ]),
+  Download: parseMatrix([
+    '...#...',
+    '...#...',
+    '.#.#.#.',
+    '..###..',
+    '...#...',
+    '#.....#',
+    '#######',
+  ], 0.43),
+  Copy: parseMatrix([
+    '...#####.',
+    '..#.....#',
+    '..#.....#',
+    '.#####..#',
+    '#.....#.#',
+    '#.....#.#',
+    '#.....##.',
+    '#.....#..',
+    '.#####...',
+  ]),
+  Check: parseMatrix([
+    '.......',
+    '......#',
+    '.....#.',
+    '#...#..',
+    '.#.#...',
+    '..#....',
+    '.......',
+  ], 0.44),
+  Eye: parseMatrix([
+    '.........',
+    '..#####..',
+    '.#.....#.',
+    '#..###..#',
+    '#..#.#..#',
+    '#..###..#',
+    '.#.....#.',
+    '..#####..',
+    '.........',
+  ]),
+
+  // Tech, Status & Credentials
+  Code2: parseMatrix([
+    '......#....',
+    '......#....',
+    '..#...#.#..',
+    '.#...#...#.',
+    '#....#....#',
+    '.#...#...#.',
+    '..#.#...#..',
+    '....#......',
+    '....#......',
+  ]),
+  CheckCircle: parseMatrix([
+    '..#####..',
+    '.#.....#.',
+    '#.....#.#',
+    '#....#..#',
+    '#.#.#...#',
+    '#..#....#',
+    '#.......#',
+    '.#.....#.',
+    '..#####..',
+  ]),
+  ShieldCheck: parseMatrix([
+    '..#####..',
+    '##.....##',
+    '#.....#.#',
+    '#....#..#',
+    '#.#.#...#',
+    '.#.#...#.',
+    '..#...#..',
+    '...#.#...',
+    '....#....',
+  ]),
+  Lock: parseMatrix([
+    '...###...',
+    '..#...#..',
+    '..#...#..',
+    '.#######.',
+    '#.......#',
+    '#...#...#',
+    '#...#...#',
+    '#.......#',
+    '.#######.',
+  ]),
+  Calendar: parseMatrix([
+    '..#...#..',
+    '.#######.',
+    '#.......#',
+    '#########',
+    '#.#.#.#.#',
+    '#.......#',
+    '#.#.#.#.#',
+    '.#######.',
+    '.........',
+  ]),
+  GraduationCap: parseMatrix([
+    '....#....',
+    '..#####..',
+    '#########',
+    '..#####.#',
+    '..#...#.#',
+    '..#...#.#',
+    '...###...',
+    '.........',
+    '.........',
+  ]),
+
+  // Social Brands (9x9)
+  Github: parseMatrix([
+    '..#...#..',
+    '.#######.',
+    '#########',
+    '##.###.##',
+    '#########',
+    '.#######.',
+    '#..###...',
+    '.###.#...',
+    '...#.#...',
+  ]),
+  Linkedin: parseMatrix([
+    '.#.......',
+    '.........',
+    '.#..#.###',
+    '.#..##..#',
+    '.#..#...#',
+    '.#..#...#',
+    '.#..#...#',
+    '.#..#...#',
+    '.........',
+  ]),
+};
+
+export function Home(props) { return <DotMatrix glyph={GLYPHS.Home} {...props} />; }
+export function FolderGit2(props) { return <DotMatrix glyph={GLYPHS.FolderGit2} {...props} />; }
+export function Briefcase(props) { return <DotMatrix glyph={GLYPHS.Briefcase} {...props} />; }
+export function Layers(props) { return <DotMatrix glyph={GLYPHS.Layers} {...props} />; }
+export function Award(props) { return <DotMatrix glyph={GLYPHS.Award} {...props} />; }
+
+export function Monitor(props) { return <DotMatrix glyph={GLYPHS.Monitor} {...props} />; }
+export function Sun(props) { return <DotMatrix glyph={GLYPHS.Sun} {...props} />; }
+export function Moon(props) { return <DotMatrix glyph={GLYPHS.Moon} {...props} />; }
+
+export function ArrowRight(props) { return <DotMatrix glyph={GLYPHS.ArrowRight} {...props} />; }
+export function ArrowLeft(props) { return <DotMatrix glyph={GLYPHS.ArrowLeft} {...props} />; }
+export function ArrowUp(props) { return <DotMatrix glyph={GLYPHS.ArrowUp} {...props} />; }
+export function ArrowUpRight(props) { return <DotMatrix glyph={GLYPHS.ArrowUpRight} {...props} />; }
+export function ExternalLink(props) { return <DotMatrix glyph={GLYPHS.ExternalLink} {...props} />; }
+export function Menu(props) { return <DotMatrix glyph={GLYPHS.Menu} {...props} />; }
+export function X(props) { return <DotMatrix glyph={GLYPHS.X} {...props} />; }
+
+export function Mail(props) { return <DotMatrix glyph={GLYPHS.Mail} {...props} />; }
+export function Phone(props) { return <DotMatrix glyph={GLYPHS.Phone} {...props} />; }
+export function FileDown(props) { return <DotMatrix glyph={GLYPHS.FileDown} {...props} />; }
+export function Download(props) { return <DotMatrix glyph={GLYPHS.Download} {...props} />; }
+export function Copy(props) { return <DotMatrix glyph={GLYPHS.Copy} {...props} />; }
+export function Check(props) { return <DotMatrix glyph={GLYPHS.Check} {...props} />; }
+export function Eye(props) { return <DotMatrix glyph={GLYPHS.Eye} {...props} />; }
+
+export function Code2(props) { return <DotMatrix glyph={GLYPHS.Code2} {...props} />; }
+export function CheckCircle(props) { return <DotMatrix glyph={GLYPHS.CheckCircle} {...props} />; }
+export function CheckCircle2(props) { return <DotMatrix glyph={GLYPHS.CheckCircle} {...props} />; }
+export function ShieldCheck(props) { return <DotMatrix glyph={GLYPHS.ShieldCheck} {...props} />; }
+export function Lock(props) { return <DotMatrix glyph={GLYPHS.Lock} {...props} />; }
+export function Calendar(props) { return <DotMatrix glyph={GLYPHS.Calendar} {...props} />; }
+export function GraduationCap(props) { return <DotMatrix glyph={GLYPHS.GraduationCap} {...props} />; }
+
+export function GithubIcon(props) { return <DotMatrix glyph={GLYPHS.Github} {...props} />; }
+export function LinkedinIcon(props) { return <DotMatrix glyph={GLYPHS.Linkedin} {...props} />; }
+
+/* ==========================================================================
+   Dot-Matrix AI Agent Mascots (Sidebar Playground)
+   ========================================================================== */
+
+const CLAWD_BODY_DOTS = (() => {
+  const body = [];
+  const eyes = [
+    { x: 4, y: 2 },
+    { x: 9, y: 2 },
+  ];
+  for (let y = 1; y <= 6; y += 1) {
+    for (let x = 2; x <= 11; x += 1) {
+      if ((x === 4 || x === 9) && y === 2) continue;
+      body.push({ x, y });
+    }
+  }
+  for (let y = 3; y <= 4; y += 1) {
+    body.push({ x: 0, y }, { x: 1, y }, { x: 12, y }, { x: 13, y });
+  }
+  const legsA = [
+    { x: 3, y: 7 }, { x: 3, y: 8 },
+    { x: 8, y: 7 }, { x: 8, y: 8 },
+  ];
+  const legsB = [
+    { x: 5, y: 7 }, { x: 5, y: 8 },
+    { x: 10, y: 7 }, { x: 10, y: 8 },
+  ];
+  return { body, eyes, legsA, legsB };
+})();
+
+/** Dot-matrix Claude Code mascot (Clawd) with blinking dark dot eyes and walking dot legs */
+export function ClaudeIcon({ width = 42, className = '' }) {
+  const height = Number(((width * 9) / 14).toFixed(1));
   return (
     <svg
       width={width}
       height={height}
-      viewBox="0 0 16 10"
+      viewBox="0 0 14 9"
       fill="none"
-      shapeRendering="crispEdges"
       className={className}
       aria-hidden="true"
     >
-      {/* Left & right pixel arms */}
-      <rect x="0" y="4" width="2" height="2" fill="#D97757" />
-      <rect x="14" y="4" width="2" height="2" fill="#D97757" />
-      {/* Main body */}
-      <rect x="2" y="0" width="12" height="8" fill="#D97757" />
-      {/* Four pixel legs (two animated pairs) */}
+      <g fill="#D97757">
+        {CLAWD_BODY_DOTS.body.map((d) => (
+          <circle key={`b-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.41" />
+        ))}
+      </g>
       <g className="clawd-legs-a" fill="#D97757">
-        <rect x="3" y="8" width="1" height="2" />
-        <rect x="10" y="8" width="1" height="2" />
+        {CLAWD_BODY_DOTS.legsA.map((d) => (
+          <circle key={`a-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.41" />
+        ))}
       </g>
       <g className="clawd-legs-b" fill="#D97757">
-        <rect x="5" y="8" width="1" height="2" />
-        <rect x="12" y="8" width="1" height="2" />
+        {CLAWD_BODY_DOTS.legsB.map((d) => (
+          <circle key={`l-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.41" />
+        ))}
       </g>
-      {/* Eyes with subtle natural blink */}
       <g className="clawd-eyes" fill="#141414">
-        <rect x="4" y="2" width="1" height="2" />
-        <rect x="11" y="2" width="1" height="2" />
+        {CLAWD_BODY_DOTS.eyes.map((d) => (
+          <circle key={`e-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.42" />
+        ))}
       </g>
     </svg>
   );
 }
 
-/** OpenAI Codex puffy blue-lavender cloud icon with white >_ terminal prompt */
-export function CodexIcon({ size = 34, className = "", gradientId = "codex-cloud-grad" }) {
+const CODEX_MATRIX = parseMatrix([
+  '....####.......',
+  '...########....',
+  '..###########..',
+  '.#############.',
+  '.#############.',
+  '####>#########.',
+  '#####>#########',
+  '######>########',
+  '#####>########.',
+  '.###>###____##.',
+  '..############.',
+  '..###########..',
+  '...#########...',
+  '.....#####.....',
+  '...............',
+]);
+
+/** Dot-matrix OpenAI Codex puffy blue-lavender cloud with blinking white >_ dot cursor */
+export function CodexIcon({ size = 40, className = '', gradientId = 'codex-dot-grad' }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 64 64"
+      viewBox={`0 0 ${CODEX_MATRIX.width} ${CODEX_MATRIX.height}`}
       fill="none"
       className={className}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={gradientId} x1="24" y1="6" x2="36" y2="58" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradientId} x1="4" y1="0" x2="10" y2="14" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#B8B0FF" />
           <stop offset="48%" stopColor="#7B92FF" />
           <stop offset="100%" stopColor="#3550FF" />
         </linearGradient>
       </defs>
-      {/* Fluffy multi-lobed Codex cloud silhouette sharing one seamless gradient */}
       <g fill={`url(#${gradientId})`}>
-        <circle cx="28.5" cy="18.5" r="11.5" />
-        <circle cx="41.5" cy="21.5" r="11" />
-        <circle cx="46" cy="34.5" r="10.5" />
-        <circle cx="35.5" cy="46" r="10.5" />
-        <circle cx="22.5" cy="41.5" r="11.5" />
-        <circle cx="17.5" cy="29" r="10.5" />
-        <circle cx="32" cy="33" r="15" />
+        {CODEX_MATRIX.dots
+          .filter((d) => d.ch === '#')
+          .map((d) => (
+            <circle key={`c-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.42" />
+          ))}
       </g>
-      {/* Crisp white terminal chevron > and gently blinking cursor _ */}
-      <path
-        d="M21 25.5L25.8 32.5L21 39.5"
-        stroke="#FFFFFF"
-        strokeWidth="3.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        className="codex-cursor"
-        d="M33.5 39.5H43.5"
-        stroke="#FFFFFF"
-        strokeWidth="3.8"
-        strokeLinecap="round"
-      />
+      <g fill="#FFFFFF">
+        {CODEX_MATRIX.dots
+          .filter((d) => d.ch === '>')
+          .map((d) => (
+            <circle key={`g-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.43" />
+          ))}
+      </g>
+      <g className="codex-cursor" fill="#FFFFFF">
+        {CODEX_MATRIX.dots
+          .filter((d) => d.ch === '_')
+          .map((d) => (
+            <circle key={`u-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.43" />
+          ))}
+      </g>
     </svg>
   );
 }
 
-/** Google Gemini four-point sparkle emblem with subtle companion glint */
-export function GeminiIcon({ size = 30, className = "", gradientId = "gemini-spark-grad" }) {
+const GEMINI_MATRIX = parseMatrix([
+  '......#...*..',
+  '......#..***.',
+  '.....###..*..',
+  '.....###.....',
+  '....#####....',
+  '..#########..',
+  '#############',
+  '..#########..',
+  '....#####....',
+  '.....###.....',
+  '.....###.....',
+  '......#......',
+  '......#......',
+]);
+
+/** Dot-matrix Google Gemini four-point sparkle with twinkling companion dot star */
+export function GeminiIcon({ size = 36, className = '', gradientId = 'gemini-dot-grad' }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 28 28"
+      viewBox={`0 0 ${GEMINI_MATRIX.width} ${GEMINI_MATRIX.height}`}
       fill="none"
       className={className}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={gradientId} x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradientId} x1="1" y1="1" x2="12" y2="12" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#4285F4" />
           <stop offset="48%" stopColor="#8E75FF" />
           <stop offset="100%" stopColor="#E06D94" />
         </linearGradient>
       </defs>
-      <path
-        d="M13.5 2C13.5 8.35 18.65 13.5 25 13.5C18.65 13.5 13.5 18.65 13.5 25C13.5 18.65 8.35 13.5 2 13.5C8.35 13.5 13.5 8.35 13.5 2Z"
-        fill={`url(#${gradientId})`}
-      />
-      {/* Tiny twinkling companion star */}
-      <path
-        className="gemini-glint"
-        d="M23.2 2.2C23.2 3.9 24.5 5.2 26.2 5.2C24.5 5.2 23.2 6.5 23.2 8.2C23.2 6.5 21.9 5.2 20.2 5.2C21.9 5.2 23.2 3.9 23.2 2.2Z"
-        fill="#8E75FF"
-      />
+      <g fill={`url(#${gradientId})`}>
+        {GEMINI_MATRIX.dots
+          .filter((d) => d.ch === '#')
+          .map((d) => (
+            <circle key={`s-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.42" />
+          ))}
+      </g>
+      <g className="gemini-glint" fill="#8E75FF">
+        {GEMINI_MATRIX.dots
+          .filter((d) => d.ch === '*')
+          .map((d) => (
+            <circle key={`t-${d.x}-${d.y}`} cx={d.x + 0.5} cy={d.y + 0.5} r="0.39" />
+          ))}
+      </g>
     </svg>
   );
 }

@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-import { X, Layers, Calendar, CheckCircle, ExternalLink, Code2, Lock } from 'lucide-react';
-import { GithubIcon } from './Icons';
+import { X, Layers, Calendar, CheckCircle, ExternalLink, Code2, Lock, GithubIcon } from './Icons';
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -13,11 +12,16 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <dialog className="modal modal-open bg-black/60 backdrop-blur-xs">
-      <div className="modal-box max-w-2xl bg-base-100 border border-base-300 shadow-2xl p-6 relative rounded-2xl">
+      <div className="modal-box max-w-2xl bg-base-100 border border-base-300 shadow-2xl p-6 relative rounded-2xl overflow-hidden">
+        {/* Subtle halftone corner accent & architectural ticks */}
+        <div className="modal-dots" aria-hidden="true" />
+        <span className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-base-content/20 rounded-tl-xs" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-base-content/20 rounded-br-xs" aria-hidden="true" />
+
         {/* Close Button */}
         <button 
           onClick={onClose} 
-          className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-base-content/70 hover:text-base-content"
+          className="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-base-content/70 hover:text-base-content z-10"
           aria-label="Close modal"
         >
           <X size={18} />
@@ -48,8 +52,8 @@ export default function ProjectModal({ project, onClose }) {
           </p>
         </div>
 
-        {/* Divider */}
-        <div className="divider my-4" />
+        {/* Dotted Divider */}
+        <div className="my-4 border-t border-dotted border-base-300/90" />
 
         {/* Project Description & Key Achievements */}
         <div className="space-y-4 text-sm text-base-content/80">
@@ -119,7 +123,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         {/* Modal Action Footer */}
-        <div className="modal-action mt-6 pt-4 border-t border-base-200 flex items-center justify-between">
+        <div className="modal-action mt-6 pt-4 border-t border-dotted border-base-300/80 flex items-center justify-between">
           <div className="text-[11px] font-mono text-base-content/70">
             {project.isPrivate && !project.githubUrl ? (
               <span className="flex items-center gap-1.5 text-base-content/70">

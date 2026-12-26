@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowRight } from './Icons';
 import Reveal from './Reveal';
+import { DotTrail, PageBreadcrumb } from './SectionChrome';
 
 export default function Experience({ isPreview = false, onNavigate }) {
   const timelineRef = useRef(null);
@@ -140,26 +141,22 @@ export default function Experience({ isPreview = false, onNavigate }) {
 
   return (
     <section id="experience" className="py-10">
-      {/* Back to Home button on dedicated page */}
+      {/* Retro terminal breadcrumb on dedicated page */}
       {!isPreview && onNavigate && (
-        <div className="mb-6">
-          <button
-            onClick={() => onNavigate('home')}
-            className="btn btn-ghost btn-xs font-mono text-xs gap-1.5 text-base-content/70 hover:text-base-content"
-          >
-            <ArrowLeft size={13} />
-            Back to Home
-          </button>
-        </div>
+        <PageBreadcrumb
+          route="experience"
+          meta={`${experiences.length} roles`}
+          onBack={() => onNavigate('home')}
+        />
       )}
 
       {/* Section Label Header */}
       <div className="mb-8">
-        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2">
+        <div className="text-[11px] font-mono text-base-content/70 uppercase tracking-widest flex items-center gap-2.5">
           <span><span className="text-accent">02</span> — experience</span>
-          <span className="h-0.5 w-6 bg-accent inline-block" />
+          <DotTrail />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content font-sans mt-1">
+        <h2 className="font-dot text-3xl sm:text-4xl font-extrabold tracking-tight text-base-content mt-1 leading-tight">
           {isPreview ? 'Work Experience' : 'Experience & Career'}
         </h2>
         <p className="text-sm text-base-content/70 mt-1.5 max-w-2xl leading-relaxed font-sans">
@@ -169,7 +166,7 @@ export default function Experience({ isPreview = false, onNavigate }) {
 
       {/* HOME PAGE PREVIEW: Minimal 3-Column Table Row Layout */}
       {isPreview ? (
-        <div className="divide-y divide-base-300/40 border-t border-b border-base-300/40">
+        <div className="divide-y divide-dotted divide-base-300/80 border-t border-b border-dotted border-base-300/80">
           {experiences.map((exp) => (
             <div
               key={exp.id}
@@ -193,10 +190,10 @@ export default function Experience({ isPreview = false, onNavigate }) {
           ))}
         </div>
       ) : (
-        /* DEDICATED EXPERIENCE PAGE: Scroll-Drawn Vertical Timeline with Igniting Nodes */
+        /* DEDICATED EXPERIENCE PAGE: Scroll-Drawn Dotted Vertical Timeline with Igniting Nodes */
         <div ref={timelineRef} className="relative space-y-12 py-2 ml-5 sm:ml-6">
-          {/* Static track + scroll-drawn orange accent beam + glowing tip */}
-          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-base-300/70" aria-hidden="true" />
+          {/* Dotted background track + scroll-drawn orange accent beam + glowing tip */}
+          <div className="timeline-dot-track absolute -left-[0.5px] top-0 bottom-0 w-[3px]" aria-hidden="true" />
           <div
             ref={beamRef}
             className="absolute left-0 top-0 bottom-0 w-[2px] bg-accent origin-top"
@@ -256,12 +253,12 @@ export default function Experience({ isPreview = false, onNavigate }) {
                   ))}
                 </div>
 
-                {/* Tech Skills Pills Cloud */}
+                {/* Tech Skills Keycap Chips */}
                 <div className="flex flex-wrap gap-2 pt-4">
                   {exp.skills.map((skill, sIdx) => (
                     <span
                       key={sIdx}
-                      className="px-3 py-1 rounded-lg border border-base-300/70 bg-base-100/80 font-mono text-[11px] text-base-content/80 shadow-xs hover:border-accent transition-all"
+                      className="keycap-sm px-2.5 py-1 rounded-lg border border-base-300/80 bg-base-100/90 font-mono text-[11px] text-base-content/80 hover:border-accent hover:text-accent cursor-default select-none"
                     >
                       {skill}
                     </span>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Monitor, Sun, Moon } from 'lucide-react';
+import { Monitor, Sun, Moon } from './Icons';
 
 function resolveTheme(mode) {
   if (mode === 'system') {
@@ -62,7 +62,7 @@ export default function ThemeController() {
           title="System Preference"
           aria-label="System Preference"
         >
-          <Monitor size={12} />
+          <Monitor size={12} className={themeMode === 'system' ? 'dot-pop' : ''} />
         </button>
 
         <button
@@ -76,7 +76,7 @@ export default function ThemeController() {
           title="Light Mode"
           aria-label="Light Mode"
         >
-          <Sun size={12} />
+          <Sun size={12} className={themeMode === 'light' ? 'dot-pop' : ''} />
         </button>
 
         <button
@@ -90,7 +90,7 @@ export default function ThemeController() {
           title="Dark Mode"
           aria-label="Dark Mode"
         >
-          <Moon size={12} />
+          <Moon size={12} className={themeMode === 'dark' ? 'dot-pop' : ''} />
         </button>
       </div>
     </div>

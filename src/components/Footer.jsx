@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react';
-import { Mail, Phone, ArrowUp, Copy, Check } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { Mail, Phone, ArrowUp, Copy, Check, GithubIcon, LinkedinIcon } from './Icons';
 import FooterClawd from './FooterClawd';
 
 const EMAIL = 'denverdeleon21@gmail.com';
@@ -35,7 +34,7 @@ export default function Footer() {
             <span className="badge badge-outline border-white/30 text-white font-mono text-[10px] uppercase tracking-widest">
               Let's Connect
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight uppercase font-sans text-white">
+            <h3 className="font-dot text-2xl sm:text-3xl font-black tracking-tight uppercase text-white leading-tight">
               Ready to collaborate or hire?
             </h3>
             <p className="text-xs sm:text-sm text-neutral-content/80 font-sans leading-relaxed">
@@ -48,7 +47,7 @@ export default function Footer() {
               onClick={handleCopyEmail}
               className="btn btn-sm bg-white text-black hover:bg-neutral-200 border-0 font-mono text-xs gap-1.5 shadow-md rounded-lg"
             >
-              {copied ? <Check size={14} className="text-accent-strong" /> : <Copy size={14} />}
+              {copied ? <Check size={14} className="text-accent-strong dot-pop" /> : <Copy size={14} />}
               {copied ? 'Email Copied!' : 'Copy Email'}
             </button>
             <a
